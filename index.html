@@ -494,6 +494,19 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
   .sec-head::after{transition:none;width:min(180px,45%)}
   body::before{transform:none}
 }
+
+/* gratis x pago: cards e camada travados */
+.tcard.locked{position:relative}
+.lock-lines{margin-top:10px;filter:blur(5px);opacity:.55;user-select:none;pointer-events:none}
+.lock-lines i{display:block;height:11px;border-radius:6px;background:var(--line2);margin:9px 0}
+.lock-lines i:nth-child(2){width:82%}.lock-lines i:nth-child(3){width:64%}
+.lock-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 13px;border-radius:999px;border:1px solid var(--line2);color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.locked-list{list-style:none;padding:0;margin:14px 0}
+.locked-list li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--ink2);font-weight:300}
+.locked-list li b{color:var(--ink);font-weight:600}
+.price-line{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--ink);margin:16px 0 4px}
+.price-line s{color:var(--muted);font-size:1.15rem}
+.price-line strong{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -935,6 +948,7 @@ var paidCode=null;            /* código da URL, quando validado como pago */
 var codeValidation=null;      /* Promise<boolean> da validação, quando há código */
 var leituraRegistrada=false;  /* trava em memória contra duplo envio */
 var lastShortSummary="";      /* resumo curto do relatório, para o botão de WhatsApp */
+var reportDesbloqueado=false;  /* true quando o mapa completo esta aberto (codigo pago) */
 function setCodeStatus(msg, ok){
   var el=$("codeStatus"); if(!el) return;
   el.textContent=msg||"";
@@ -946,23 +960,25 @@ function queryCode(){
 }
 function atualizarLinkWhatsApp(){
   var waBtn=$("waReport"); if(!waBtn || !lastShortSummary) return;
-  var waMsg="Olá, fiz minha leitura"+(paidCode?" (código "+paidCode+")":"")+". Segue meu Mapa de Consciência:\n"+lastShortSummary;
+  var waMsg=reportDesbloqueado
+    ? "Olá, fiz minha leitura"+(paidCode?" (código "+paidCode+")":"")+". Segue meu Mapa de Consciência:\n"+lastShortSummary
+    : "Olá, fiz minha leitura gratuita e quero desbloquear meu mapa completo (R$ 67). Segue meu resumo:\n"+lastShortSummary;
   waBtn.href="https://wa.me/"+WHATSAPP_NUM+"?text="+encodeURIComponent(waMsg);
 }
 function validarCodigoNaAbertura(){
   var codigo=queryCode();
-  if(!codigo) return;
+  if(!codigo || typeof fetch!=="function") return;
   codeValidation=fetch(BACKEND_URL+"?acao=validar&codigo="+encodeURIComponent(codigo))
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(d && d.ok && d.valido===true){
         paidCode=codigo;
-        setCodeStatus("✓ Código "+codigo+" reconhecido — ao concluir, esta leitura será registrada.", true);
+        setCodeStatus("✓ Código "+codigo+" reconhecido — seu mapa completo está desbloqueado.", true);
         atualizarLinkWhatsApp();
         return true;
       }
       var motivo=(d && d.motivo)||"";
-      if(motivo==="usado") setCodeStatus("O código "+codigo+" já foi usado — a leitura segue normalmente e será registrada ao concluir.", false);
+      if(motivo==="usado") setCodeStatus("O código "+codigo+" já foi usado — se foi você quem pagou neste aparelho, seu mapa completo continua aberto.", false);
       else if(motivo==="cancelado") setCodeStatus("O código "+codigo+" foi cancelado — a leitura segue normalmente e será registrada ao concluir.", false);
       else setCodeStatus("O código "+codigo+" não foi reconhecido — a leitura segue normalmente e será registrada ao concluir.", false);
       return false;
@@ -973,6 +989,19 @@ function validarCodigoNaAbertura(){
     });
 }
 validarCodigoNaAbertura();
+/* Desbloqueio lembrado neste aparelho: quem pagou e concluiu nao perde o mapa
+   completo ao recarregar (o codigo ja consta usado no banco). */
+function chaveDesbloqueio(nome, nasc){
+  var base=(nome||"").trim().toLowerCase()+"|"+(nasc||"");
+  var h=0; for(var i=0;i<base.length;i++){ h=((h<<5)-h+base.charCodeAt(i))|0; }
+  return "mapaConsciencia.desbloqueado."+h;
+}
+function marcarDesbloqueio(nome, nasc){ try{ storeSet(chaveDesbloqueio(nome,nasc), "1"); }catch(e){} }
+function temDesbloqueioLocal(nome, nasc){ try{ return storeGet(chaveDesbloqueio(nome,nasc))==="1"; }catch(e){ return false; } }
+function renderReportAposValidacao(depois){
+  if(codeValidation){ codeValidation.then(function(){ depois(); }); }
+  else depois();
+}
 function registroChave(leitura){
   /* Chave estável da leitura (nome + nascimento + tema + tríade): a mesma leitura
      restaurada não reenvia; uma leitura nova (outros Arcanos) registra de novo. */
@@ -995,6 +1024,7 @@ function registrarLeitura(leitura){
      Sem código, o servidor grava como GRATUITO. */
   if(leituraRegistrada) return;
   function doPost(){
+    if(typeof fetch!=="function") return;
     if(leituraRegistrada || registroJaFeito(leitura)) return;
     leituraRegistrada=true; /* trava antes do envio: re-render/restore não reenviam */
     fetch(BACKEND_URL, {method:"POST", body:JSON.stringify({acao:"registrar", leitura:leitura})})
@@ -1222,14 +1252,16 @@ $("restart").addEventListener("click", function(){
 });
 $("reveal").addEventListener("click", function(){
   if(state.picks.length!==3) return;
-  try{
-    renderReport();
-  }catch(e){
-    showErr("Algo falhou ao montar o seu mapa. O que você digitou continua nesta página — toque em “Revelar meu mapa” de novo. Se o problema continuar, volte uma etapa e confira nome, data e a resposta da pergunta 1.");
-    return;
-  }
-  revealed=true;
-  goTo(5);
+  renderReportAposValidacao(function(){
+    try{
+      renderReport();
+    }catch(e){
+      showErr("Algo falhou ao montar o seu mapa. O que você digitou continua nesta página — toque em “Revelar meu mapa” de novo. Se o problema continuar, volte uma etapa e confira nome, data e a resposta da pergunta 1.");
+      return;
+    }
+    revealed=true;
+    goTo(5);
+  });
 });
 
 /* ---- restore autosaved progress on load ---- */
@@ -1260,8 +1292,10 @@ function restoreProgress(){
     saveProgress();
     if(data.step===5 && data.revealed && savedPicks.length===3 && state.theme && data.name && data.birth){
       revealed=true;
-      try{ renderReport(); goTo(5); }
-      catch(e){ goTo(4); }
+      renderReportAposValidacao(function(){
+        try{ renderReport(); goTo(5); }
+        catch(e){ goTo(4); }
+      });
       return;
     }
     goTo(4);
@@ -1387,6 +1421,9 @@ function renderReport(){
   var themeName = state.theme ? (state.theme.id==="outro" ? ($("customTheme").value.trim()||state.theme.t) : state.theme.t) : "seu tema";
   var themeLow = themeName.toLowerCase();
   var desafio=triad[0], desenv=triad[1], direc=triad[2];
+  var desbloqueado=!!paidCode || temDesbloqueioLocal(name, birthISO);
+  if(paidCode) marcarDesbloqueio(name, birthISO);
+  reportDesbloqueado=desbloqueado;
 
   /* --- appearances (arc level): fundo x momento --- */
   function normA(n){ return n===22?0:n; }
@@ -1544,8 +1581,8 @@ function renderReport(){
       "LEIA ANTES DE TUDO\n"+t);
   })();
 
-  /* ---- O que você informou ---- */
-  (function(){
+  /* ---- O que você informou (so no mapa completo) ---- */
+  if(desbloqueado) (function(){
     var h='<div class="layer"><span class="layer-tag">O seu relato</span><h3>O que você contou</h3>';
     var L=["O QUE VOCÊ CONTOU"];
     answers.forEach(function(a,i){
@@ -1580,27 +1617,46 @@ function renderReport(){
     h+='<p>Potência é a força de cada Arcano — o que ele ajuda a fazer. Sombra é o risco — o que pode atrapalhar. Ideia para testar é uma ideia para experimentar na sua vida, não uma certeza.</p>';
     var L=["LEITURA DE 5 MINUTOS — O ESSENCIAL", "O momento, em três Arcanos", "Potência é a força de cada Arcano — o que ele ajuda a fazer. Sombra é o risco — o que pode atrapalhar. Ideia para testar é uma ideia para experimentar na sua vida, não uma certeza.", ""];
     h+='<div class="triad">'+triad.map(function(a,i){
-      return '<div class="tcard"><img class="tcard-img" src="'+arcImg(a.n)+'" alt="Ilustração do Arcano '+a.r+' '+a.name+'"><span class="pos">'+posNames[i]+'</span><div class="roman">Arcano '+a.r+'</div><h4>'+a.name+'</h4><span class="state">'+a.state+'</span><p class="state-gloss">'+stateGloss(a)+'</p><p>'+a.desc+'</p>'+
+      var cab='<img class="tcard-img" src="'+arcImg(a.n)+'" alt="Ilustração do Arcano '+a.r+' '+a.name+'"><span class="pos">'+posNames[i]+'</span><div class="roman">Arcano '+a.r+'</div><h4>'+a.name+'</h4><span class="state">'+a.state+'</span><p class="state-gloss">'+stateGloss(a)+'</p>';
+      if(!desbloqueado && i>0){
+        return '<div class="tcard locked">'+cab+
+          '<div class="lock-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'+
+          '<span class="lock-badge">🔒 No mapa completo</span>'+
+          '<p style="margin-top:10px">Potência, sombra, ideia para testar e a pergunta deste Arcano abrem com o desbloqueio.</p></div>';
+      }
+      return '<div class="tcard">'+cab+'<p>'+a.desc+'</p>'+
         '<div class="tblock"><span>Potência</span><p>'+a.pot+'</p></div>'+
         '<div class="tblock"><span>Sombra possível</span><p>'+a.shadow+'</p></div>'+
         '<div class="tblock"><span>Ideia para testar no seu contexto</span><p>Em '+esc(themeLow)+', '+a.hip+'</p></div>'+
         '<div class="tblock"><span>Pergunta</span><p>'+a.perg+'</p></div></div>';
     }).join("")+'</div>';
     triad.forEach(function(a,i){
+      if(!desbloqueado && i>0){
+        L.push(posNames[i].toUpperCase(), "Arcano "+a.r+" · "+a.name+" — "+a.state+" ("+stateGloss(a)+")",
+          "[No mapa completo: potência, sombra, ideia para testar e a pergunta deste Arcano.]", "");
+        return;
+      }
       L.push(posNames[i].toUpperCase(), "Arcano "+a.r+" · "+a.name+" — "+a.state+" ("+stateGloss(a)+")", a.desc,
         "Potência: "+a.pot, "Sombra possível: "+a.shadow,
         "Ideia para testar no seu contexto: Em "+themeLow+", "+a.hip,
         "Pergunta: "+a.perg, "");
     });
-    h+='<p><strong>Em resumo:</strong> '+esc(sinteseTxt)+'</p>';
-    h+='<div class="why-box"><b>Por que o seu nome e a sua data entram aqui?</b><p>'+whyTxt+'</p></div>';
+    if(desbloqueado){
+      h+='<p><strong>Em resumo:</strong> '+esc(sinteseTxt)+'</p>';
+      h+='<div class="why-box"><b>Por que o seu nome e a sua data entram aqui?</b><p>'+whyTxt+'</p></div>';
+      L.push("Em resumo: "+sinteseTxt, "", "Por que o seu nome e a sua data entram aqui?", whyTxt);
+    } else {
+      var dirGeralTxt="Juntando os três Arcanos, a direção geral do seu mapa é "+arcLabel(tri.arcObj)+" · "+tri.arcObj.state+" ("+stateGloss(tri.arcObj)+").";
+      h+='<p><strong>Direção geral:</strong> '+esc(dirGeralTxt)+'</p>';
+      h+='<p><strong>A pergunta que o seu mapa deixa:</strong> '+esc(direc.perg)+'</p>';
+      L.push("Direção geral: "+dirGeralTxt, "", "A pergunta que o seu mapa deixa: "+direc.perg);
+    }
     h+='</div>';
-    L.push("Em resumo: "+sinteseTxt, "", "Por que o seu nome e a sua data entram aqui?", whyTxt);
     sec(h, L.join("\n"));
   })();
 
-  /* ---- CAMADA 2 ---- */
-  (function(){
+  /* ---- CAMADA 2 (so no mapa completo) ---- */
+  if(desbloqueado) (function(){
     var h='<div class="layer"><span class="layer-tag">A conversa sobre o resultado</span>';
     var L=["A CONVERSA SOBRE O RESULTADO"];
     h+='<h3>A ideia central — o que a leitura diz</h3><p>'+esc(hipoteseTxt)+'</p>';
@@ -1677,8 +1733,8 @@ function renderReport(){
     sec(h, L.join("\n"));
   })();
 
-  /* ---- O QUE A LEITURA NÃO AFIRMA (versão do cliente) ---- */
-  (function(){
+  /* ---- O QUE A LEITURA NÃO AFIRMA (so no mapa completo) ---- */
+  if(desbloqueado) (function(){
     var limits=[
       "Não prevê o futuro nem afirma o que vai acontecer.",
       "Não é diagnóstico — de saúde, de direito ou de dinheiro — nem orientação formal de carreira.",
@@ -1695,8 +1751,8 @@ function renderReport(){
     sec(h, L.join("\n"));
   })();
 
-  /* ---- FECHAMENTO ---- */
-  (function(){
+  /* ---- FECHAMENTO (so no mapa completo) ---- */
+  if(desbloqueado) (function(){
     var intro="Depois dos 7 dias de experimento, responda por escrito, com calma — são estas respostas que abrem o próximo ciclo da leitura.";
     var h='<div class="layer"><span class="layer-tag">Fechamento</span><h3>Perguntas para o próximo ciclo</h3><p>'+intro+'</p><ol class="next-q">'+
       nextQ.map(function(q){ return '<li>'+esc(q)+'</li>'; }).join("")+'</ol>'+
@@ -1707,8 +1763,8 @@ function renderReport(){
     L.push("", "“As cartas são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”", "— do livro “Tarot e as 22 Consciências Humanas”, de Jotta Satory Santos");
     sec(h, L.join("\n"));
   })();
-  /* ---- RESUMO FINAL (1 página, para guardar e reler) ---- */
-  (function(){
+  /* ---- RESUMO FINAL (so no mapa completo) ---- */
+  if(desbloqueado) (function(){
     var resumoTxt="O Desafio é "+arcLabel(desafio)+" · "+desafio.state+" ("+stateGloss(desafio)+"). O Desenvolvimento é "+arcLabel(desenv)+" · "+desenv.state+" ("+stateGloss(desenv)+"). O Direcionamento é "+arcLabel(direc)+" · "+direc.state+" ("+stateGloss(direc)+"). E a direção geral, juntando os três, é "+arcLabel(tri.arcObj)+" · "+tri.arcObj.state+" ("+stateGloss(tri.arcObj)+"). A autonomia é conquistada quando a intenção vira ação que dá para ver. A escolha é sua.";
     var h='<div class="layer"><span class="layer-tag">Para guardar e reler</span>';
     var L=["RESUMO FINAL", "O que a leitura diz", resumoTxt, "", "Os 3 Arcanos"];
@@ -1729,6 +1785,36 @@ function renderReport(){
     sec(h, L.join("\n"));
   })();
 
+
+  /* ---- GRATIS: o que esta travado + desbloqueio ---- */
+  if(!desbloqueado) (function(){
+    var itens=[
+      ["Desenvolvimento e Direcionamento por inteiro","potência, sombra, ideia para testar e pergunta dos dois Arcanos"],
+      ["A ideia central da sua leitura","o que o mapa diz do seu caso, com as suas respostas"],
+      ["Por dentro, por fora e na ação","a numerologia do seu nome e da sua data cruzada com o momento"],
+      ["O que estava escondido","o Arcano que se repete entre o momento e o fundo"],
+      ["O ciclo O.R.R.E.I. aplicado a você","observar, reconhecer, refletir, experimentar e integrar no seu tema"],
+      ["Seu experimento de 7 dias","a ação diária, a tabela Dia 1 a Dia 7 e as regras do teste"],
+      ["Resumo final para guardar","a página de fechamento do mapa, para reler quando precisar"],
+      ["Revisão humana do Jotta","leitura pessoal do seu caso, PDF no WhatsApp e check-in no Dia 7"]
+    ];
+    var h='<div class="layer"><span class="layer-tag">Mapa completo</span>';
+    h+='<h3>O resto do seu mapa está aqui — travado</h3>';
+    h+='<p>Você viu o Desafio por inteiro e a direção geral. O mapa completo abre tudo o que a leitura encontrou:</p>';
+    h+='<ul class="locked-list">'+itens.map(function(it){
+      return '<li><span aria-hidden="true">🔒</span><span><b>'+it[0]+'</b> — '+it[1]+'.</span></li>';
+    }).join("")+'</ul>';
+    h+='<p class="price-line">de <s>R$ 97</s> por <strong>R$ 67</strong> <span style="font-size:1rem;color:var(--muted)">· lançamento</span></p>';
+    h+='<p>Pagamento via Pix no WhatsApp. Assim que confirmar, você recebe o link com o seu código e o mapa inteiro abre nesta página.</p>';
+    h+='<div class="report-actions"><a class="btn btn-gold" id="waReport" href="https://wa.me/5527981273334" target="_blank" rel="noopener">Desbloquear meu mapa completo no WhatsApp — R$ 67 ↗</a><button class="btn btn-ghost" id="dlReport">⬇ Baixar meu mapa gratuito (.txt)</button></div>';
+    h+='<p style="font-size:.88rem;color:var(--muted);font-weight:300">A mensagem já vai com o resumo da sua leitura. Sem previsão e sem promessa de resultado: é observação com método, e a escolha continua sua.</p>';
+    h+='</div>';
+    var L=["MAPA COMPLETO — O QUE ESTA TRAVADO",
+      "Voce viu o Desafio por inteiro e a direcao geral. O mapa completo abre:"];
+    itens.forEach(function(it){ L.push("- "+it[0]+" — "+it[1]+"."); });
+    L.push("", "De R$ 97 por R$ 67 (lancamento). Pagamento via Pix no WhatsApp: apos confirmar, voce recebe o link com o seu codigo e o mapa inteiro abre na pagina.");
+    sec(h, L.join("\n"));
+  })();
 
   $("report").innerHTML=secs.map(function(s){ return s.h; }).join("");
   $("report").classList.add("show");
@@ -1753,8 +1839,10 @@ function renderReport(){
     shareBtn.style.display="";
     shareBtn.addEventListener("click", function(){ shareTextFile(reportFileName(), fullReportText()); });
   }
-  $("viewTxt").addEventListener("click", function(){ showTxtPanel(fullReportText()); });
-  var shortSummary="Meu Mapa de Consciência ("+themeName+") — Desafio: "+arcLabel(desafio)+" · Desenvolvimento: "+arcLabel(desenv)+" · Direcionamento: "+arcLabel(direc)+" · Direção geral: "+arcLabel(tri.arcObj)+(oculto.length?" · Estava escondido: "+oculto.map(function(c){return arcLabel(c.arc);}).join(", "):"")+". Experimento de 7 dias: "+direc.exp;
+  var viewBtn=$("viewTxt"); if(viewBtn) viewBtn.addEventListener("click", function(){ showTxtPanel(fullReportText()); });
+  var shortSummary=desbloqueado
+    ? "Meu Mapa de Consciência ("+themeName+") — Desafio: "+arcLabel(desafio)+" · Desenvolvimento: "+arcLabel(desenv)+" · Direcionamento: "+arcLabel(direc)+" · Direção geral: "+arcLabel(tri.arcObj)+(oculto.length?" · Estava escondido: "+oculto.map(function(c){return arcLabel(c.arc);}).join(", "):"")+". Experimento de 7 dias: "+direc.exp
+    : "Meu Mapa de Consciência ("+themeName+") — Desafio: "+arcLabel(desafio)+" · Desenvolvimento: "+arcLabel(desenv)+" · Direcionamento: "+arcLabel(direc)+" · Direção geral: "+arcLabel(tri.arcObj)+".";
   /* ---- WhatsApp + registro no backend (nenhum dos dois bloqueia o relatório) ---- */
   lastShortSummary=shortSummary;
   atualizarLinkWhatsApp();
