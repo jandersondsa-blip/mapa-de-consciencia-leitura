@@ -701,10 +701,11 @@ var state = { theme:null, picks:[], deckOrder:[] };
 var $ = function(id){ return document.getElementById(id); };
 
 /* ================= BACKEND — GOOGLE SHEETS (Planilha + Apps Script) =================
-   Ligação opcional ao banco de dados. A leitura funciona SEM código (gratuita);
-   com ?codigo=... na URL, o código é validado e, ao concluir, a leitura é registrada
-   uma única vez. Nada aqui bloqueia o relatório: se o backend falhar, só aparece
-   um aviso discreto e a leitura segue normal. Nenhuma chave Pix nesta página. */
+   UM link só, UM banco só: toda leitura concluída nesta página é registrada uma
+   única vez na planilha — com ou sem código. O código (?codigo=...) serve só para
+   o fluxo pago: é validado na abertura e marcado como usado ao concluir. Nada aqui
+   bloqueia o relatório: se o backend falhar, só aparece um aviso discreto e a
+   leitura segue normal. Nenhuma chave Pix nesta página. */
 var BACKEND_URL="https://script.google.com/macros/s/AKfycbyEAuzoBzZZDBWri6u86hk-jocj5trSThlc2U_PmsaMTr8YlscA-WzJ4iOGst18u1RT/exec";
 var WHATSAPP_NUM="5527981273334";
 var paidCode=null;            /* código da URL, quando validado como pago */
@@ -738,36 +739,47 @@ function validarCodigoNaAbertura(){
         return true;
       }
       var motivo=(d && d.motivo)||"";
-      if(motivo==="usado") setCodeStatus("O código "+codigo+" já foi usado — você pode fazer a leitura normalmente, como leitura gratuita.", false);
-      else if(motivo==="cancelado") setCodeStatus("O código "+codigo+" foi cancelado — você pode fazer a leitura normalmente, como leitura gratuita.", false);
-      else setCodeStatus("O código "+codigo+" não foi reconhecido — você pode fazer a leitura normalmente, como leitura gratuita.", false);
+      if(motivo==="usado") setCodeStatus("O código "+codigo+" já foi usado — a leitura segue normalmente e será registrada ao concluir.", false);
+      else if(motivo==="cancelado") setCodeStatus("O código "+codigo+" foi cancelado — a leitura segue normalmente e será registrada ao concluir.", false);
+      else setCodeStatus("O código "+codigo+" não foi reconhecido — a leitura segue normalmente e será registrada ao concluir.", false);
       return false;
     })
     .catch(function(){
-      setCodeStatus("Não consegui verificar o código "+codigo+" agora — a leitura segue normalmente; ao concluir, baixe ou copie o relatório e envie pelo WhatsApp.", false);
+      setCodeStatus("Não consegui verificar o código "+codigo+" agora — a leitura segue normalmente e será registrada ao concluir.", false);
       return false;
     });
 }
 validarCodigoNaAbertura();
-function registroJaFeito(){
-  if(!paidCode) return false;
-  try{ return storeGet("mapaConscienciaLeitura.v2.registrado."+paidCode)==="1"; }catch(e){ return false; }
+function registroChave(leitura){
+  /* Chave estável da leitura (nome + nascimento + tema + tríade): a mesma leitura
+     restaurada não reenvia; uma leitura nova (outros Arcanos) registra de novo. */
+  try{
+    var base=(leitura.nome||"")+"|"+(leitura.nascimento||"")+"|"+(leitura.tema||"")+"|"+(leitura.triade||[]).join(",");
+    var h=0; for(var i=0;i<base.length;i++){ h=((h<<5)-h+base.charCodeAt(i))|0; }
+    return "mapaConscienciaLeitura.v2.registrado."+(leitura.codigo||"GRATUITO")+"."+h;
+  }catch(e){ return ""; }
 }
-function marcarRegistroFeito(){
-  if(!paidCode) return;
-  try{ storeSet("mapaConscienciaLeitura.v2.registrado."+paidCode, "1"); }catch(e){}
+function registroJaFeito(leitura){
+  var k=registroChave(leitura); if(!k) return false;
+  try{ return storeGet(k)==="1"; }catch(e){ return false; }
+}
+function marcarRegistroFeito(leitura){
+  var k=registroChave(leitura); if(!k) return;
+  try{ storeSet(k, "1"); }catch(e){}
 }
 function registrarLeitura(leitura){
-  if(!paidCode || leituraRegistrada) return;
+  /* REGRA (2026-12-10): toda leitura concluída é registrada — com ou sem código.
+     Sem código, o servidor grava como GRATUITO. */
+  if(leituraRegistrada) return;
   function doPost(){
-    if(leituraRegistrada || registroJaFeito()) return;
+    if(leituraRegistrada || registroJaFeito(leitura)) return;
     leituraRegistrada=true; /* trava antes do envio: re-render/restore não reenviam */
     fetch(BACKEND_URL, {method:"POST", body:JSON.stringify({acao:"registrar", leitura:leitura})})
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(d && d.ok && d.registrado===true){
-          marcarRegistroFeito();
-          setCodeStatus("✓ Leitura registrada (código "+paidCode+").", true);
+          marcarRegistroFeito(leitura);
+          setCodeStatus(paidCode ? "✓ Leitura registrada (código "+paidCode+")." : "✓ Leitura registrada no banco de dados.", true);
         } else {
           leituraRegistrada=false;
           setCodeStatus("A leitura foi concluída, mas o registro no banco de dados falhou — baixe ou copie o relatório e envie pelo WhatsApp.", false);
@@ -780,8 +792,8 @@ function registrarLeitura(leitura){
   }
   if(codeValidation){
     /* A validação ainda pode estar em curso (ex.: restore automático ao abrir a página):
-       só registra depois que ela confirmar o código. */
-    codeValidation.then(function(ok){ if(ok) doPost(); });
+       só registra depois que ela terminar — validada ou não, a leitura registra. */
+    codeValidation.then(function(){ doPost(); });
   } else { doPost(); }
 }
 
