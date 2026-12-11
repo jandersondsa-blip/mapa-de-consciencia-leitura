@@ -600,7 +600,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
           <div class="wiz-nav">
             <button class="btn btn-ghost" data-back="3">← Voltar</button>
             <span style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="btn btn-ghost" id="reshuffle">Embaralhar de novo</button>
+              <button class="btn btn-ghost" id="reshuffle">Limpar escolha</button>
               <button class="btn btn-gold" id="reveal" disabled>Revelar meu mapa →</button>
             </span>
           </div>
@@ -611,7 +611,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
           <div id="report" class="show"></div>
           <div id="txtPanel" style="display:none;margin-top:16px">
             <div class="field" style="margin-bottom:10px">
-              <label for="txtFull">Seu relatório em texto — copie tudo e envie</label>
+              <label for="txtFull">Seu relatório em texto — copie tudo para guardar ou enviar</label>
               <textarea id="txtFull" readonly aria-label="Relatório completo em texto, para copiar"></textarea>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -621,7 +621,6 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
           </div>
           <div class="wiz-nav">
             <button class="btn btn-ghost" id="restart">Começar outra leitura</button>
-            <a class="btn btn-deep" href="https://www.instagram.com/jottasatorysantos/" target="_blank" rel="noopener">Levar ao Jotta no Instagram ↗</a>
           </div>
         </div>
 
@@ -695,7 +694,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
       <h2>Tarot e as 22 Consciências Humanas</h2>
       <p class="quote">“Tarot para observar, não prever. Clareza para decidir com autonomia.”</p>
       <p>A obra de <strong>Jotta Satory Santos</strong> apresenta os 22 Arcanos Maiores como 22 Estados de Consciência e um caminho prático para atravessá-los: o ciclo <strong>O.R.R.E.I.</strong>, uma jornada de 22 dias, um diário de consciência e o mapa pessoal dos 22 estados. Esta página é a porta de entrada desse método — a mesma leitura que fundamenta o trabalho de Taroterapia / Jornada da Alma.</p>
-      <p>Quer aprofundar a sua leitura com revisão humana, ou conhecer o livro? Fale direto no perfil:</p>
+      <p>Quer conhecer o livro e acompanhar a Jornada de 22 Dias? Fale direto no perfil:</p>
       <p style="margin-top:16px"><a class="btn btn-deep" href="https://www.instagram.com/jottasatorysantos/" target="_blank" rel="noopener">@jottasatorysantos no Instagram ↗</a></p>
     </div>
     <div class="faq">
@@ -1722,8 +1721,8 @@ function renderReport(){
     var unicaTxt="Todos os dias, por 7 dias, cerca de 20 minutos no mesmo horário: "+low1(direc.exp)+" Marque Fez / Não fez a cada dia, na tabela do experimento. Sucesso é executar, não o resultado.";
     h+='<h4>A única coisa a fazer</h4><p>'+esc(unicaTxt)+'</p>';
     L.push("", "A única coisa a fazer", unicaTxt);
-    h+='<div class="report-actions"><button class="btn btn-gold" id="dlReport">⬇ Baixar meu relatório (.txt)</button><button class="btn btn-ghost" id="shareReport" style="display:none">Compartilhar relatório</button><button class="btn btn-ghost" id="viewTxt">Ver relatório em texto</button><button class="btn btn-ghost" id="cpReport">Copiar resumo</button><a class="btn btn-deep" id="waReport" href="https://wa.me/5527981273334" target="_blank" rel="noopener">Enviar pelo WhatsApp ↗</a><a class="btn btn-deep" href="https://www.instagram.com/jottasatorysantos/" target="_blank" rel="noopener">Enviar ao Jotta p/ aprofundar ↗</a></div>';
-    var igNote="Para enviar a sua leitura: baixe o relatório (.txt) e mande o arquivo. Se o download não funcionar neste navegador, toque em “Compartilhar relatório” — ou em “Ver relatório em texto”, copie tudo e cole na conversa. Para uma leitura aprofundada com revisão humana, envie pelo Instagram @jottasatorysantos junto com o seu tema.";
+    h+='<div class="report-actions"><a class="btn btn-gold" id="waReport" href="https://wa.me/5527981273334" target="_blank" rel="noopener">Aprofundar com o Jotta no WhatsApp ↗</a><button class="btn btn-ghost" id="dlReport">⬇ Baixar meu relatório (.txt)</button><button class="btn btn-ghost" id="shareReport" style="display:none">Compartilhar relatório</button><button class="btn btn-ghost" id="viewTxt">Ver relatório em texto</button></div>';
+    var igNote="Quer ir além do mapa? Toque em “Aprofundar com o Jotta no WhatsApp” — a mensagem já vai com o resumo da sua leitura, para a revisão humana do seu caso. Para guardar o relatório, baixe o arquivo (.txt) ou compartilhe pelo menu do celular; se o download não funcionar neste navegador, use “Ver relatório em texto” e copie tudo.";
     h+='<p style="font-size:.88rem;color:var(--muted);font-weight:300">'+igNote+'</p>';
     L.push("", igNote);
     h+='</div>';
@@ -1756,9 +1755,6 @@ function renderReport(){
   }
   $("viewTxt").addEventListener("click", function(){ showTxtPanel(fullReportText()); });
   var shortSummary="Meu Mapa de Consciência ("+themeName+") — Desafio: "+arcLabel(desafio)+" · Desenvolvimento: "+arcLabel(desenv)+" · Direcionamento: "+arcLabel(direc)+" · Direção geral: "+arcLabel(tri.arcObj)+(oculto.length?" · Estava escondido: "+oculto.map(function(c){return arcLabel(c.arc);}).join(", "):"")+". Experimento de 7 dias: "+direc.exp;
-  $("cpReport").addEventListener("click", function(){
-    copyText(shortSummary, "Resumo copiado — cole onde quiser, ou envie ao Jotta no Instagram.");
-  });
   /* ---- WhatsApp + registro no backend (nenhum dos dois bloqueia o relatório) ---- */
   lastShortSummary=shortSummary;
   atualizarLinkWhatsApp();
