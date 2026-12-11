@@ -284,7 +284,7 @@ footer a{color:var(--gold2)}
       <p class="hero-eyebrow">Taroterapia · Jornada da Alma</p>
       <h1>Mapa de <em>Consciência</em></h1>
       <p class="hero-thesis">“As cartas são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”</p>
-      <p class="lead">Uma leitura pelo método do livro <strong style="color:#ffffff">Tarot e as 22 Consciências Humanas</strong>: você escolhe um tema, responde a 5 perguntas de contexto e sorteia 3 Arcanos às cegas. O fundo que vem do seu nome e da sua data entra junto — e, quando um tema aparece no momento e no fundo ao mesmo tempo, ele ganha força: é o que estava em oculto.</p>
+      <p class="lead">Uma leitura pelo método do livro <strong style="color:#ffffff">Tarot e as 22 Consciências Humanas</strong>: você escolhe um tema, responde a 5 perguntas de contexto e escolhe 3 Arcanos. O fundo que vem do seu nome e da sua data entra junto — e, quando um tema aparece no momento e no fundo ao mesmo tempo, ele ganha força: é o que estava em oculto.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#leitura">Começar minha leitura</a>
         <a class="btn btn-outline-l" href="#metodo">Entender o método</a>
@@ -367,7 +367,7 @@ footer a{color:var(--gold2)}
 
         <!-- STEP 4 : CARDS -->
         <div class="wiz-panel" data-panel="4">
-          <h3>Escolha 3 Arcanos, às cegas</h3>
+          <h3>Escolha 3 Arcanos</h3>
           <p class="sub">As 22 cartas estão viradas e embaralhadas. Respire, pense no seu tema e toque em 3 cartas, na ordem: a 1ª é o <strong>Desafio</strong>, a 2ª o <strong>Desenvolvimento</strong> e a 3ª o <strong>Direcionamento</strong>. Elas só se revelam no seu mapa.</p>
           <div class="pick-status">
             <div class="pick-slot" id="slot0"><small>1 · Desafio</small><b>—</b></div>
@@ -1506,7 +1506,7 @@ function renderReport(){
       "Tema: "+themeName,
       "Respostas:"]
       .concat(qLabels.map(function(l,i){ return l+" "+(answers[i]||"(não respondido)"); }))
-      .concat(["Arcanos escolhidos (às cegas, nesta ordem): "+triad.map(function(a,i){ return posNames[i]+" — "+arcLabel(a); }).join(" · ")]);
+      .concat(["Arcanos escolhidos (nesta ordem): "+triad.map(function(a,i){ return posNames[i]+" — "+arcLabel(a); }).join(" · ")]);
     return lastReportText+"\n\n"+ctx.join("\n");
   }
   $("dlReport").addEventListener("click", function(){
