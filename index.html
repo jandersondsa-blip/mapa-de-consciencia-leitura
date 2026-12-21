@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Mapa de Consciência — Leitura</title>
-<meta name="description" content="Leitura taroterapêutica pelo método do livro Tarot e as 22 Consciências Humanas: 3 Arcanos, numerologia pitagórica integrada e ciclo O.R.R.E.I. Tarot para observar, não prever." />
+<meta name="description" content="Leitura taroterapêutica pelo método do livro Tarot e as 22 Consciências Humanas: 3 consciências, numerologia pitagórica integrada e ciclo O.R.R.E.I. Tarot para observar, não prever." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -519,15 +519,15 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
     <div class="hero-copy">
       <p class="hero-eyebrow">Taroterapia · Jornada da Alma</p>
       <h1>Mapa de <em>Consciência</em></h1>
-      <p class="hero-thesis">“As cartas são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”</p>
-      <p class="lead">Uma leitura pelo método do livro <strong style="color:#ffffff">Tarot e as 22 Consciências Humanas</strong>: você escolhe um tema, responde a 5 perguntas de contexto e escolhe 3 Arcanos. O fundo que vem do seu nome e da sua data entra junto — e, quando um tema aparece no momento e no fundo ao mesmo tempo, ele ganha força: é o que estava em oculto.</p>
+      <p class="hero-thesis">“As consciências são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”</p>
+      <p class="lead">Quais consciências precisam de atenção hoje, para serem observadas antes de você agir no automático? Uma leitura pelo método do livro <strong style="color:#ffffff">Tarot e as 22 Consciências Humanas</strong>: você escolhe um tema, responde a 5 perguntas de contexto e escolhe 3 consciências. O fundo que vem do seu nome e da sua data entra junto — e, quando um tema se repete no momento e no fundo, ele ganha força: é a consciência em oculto.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#leitura">Começar minha leitura</a>
         <a class="btn btn-outline-l" href="#metodo">Entender o método</a>
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>22</b><span>estados de consciência</span></div>
-        <div class="hstat"><b>3</b><span>Arcanos: desafio, desenvolvimento, direcionamento</span></div>
+        <div class="hstat"><b>3</b><span>Consciências: desafio, desenvolvimento, direcionamento</span></div>
         <div class="hstat"><b>7</b><span>dias de experimento prático</span></div>
       </div>
       <p class="hero-author">Método de <strong>Jotta Satory Santos</strong> · @jottasatorysantos · Tarot para observar, não prever.</p>
@@ -549,7 +549,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
         <div class="pstep on" data-p="1"><span class="n">1</span> Tema</div>
         <div class="pstep" data-p="2"><span class="n">2</span> Seus dados</div>
         <div class="pstep" data-p="3"><span class="n">3</span> Contexto</div>
-        <div class="pstep" data-p="4"><span class="n">4</span> 3 Arcanos</div>
+        <div class="pstep" data-p="4"><span class="n">4</span> 3 Consciências</div>
         <div class="pstep" data-p="5"><span class="n">✓</span> Seu mapa</div>
       </div>
       <div class="wiz-body">
@@ -559,7 +559,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
         <!-- STEP 1 : THEME -->
         <div class="wiz-panel on" data-panel="1">
           <h3>Sobre o que é esta leitura?</h3>
-          <p class="sub">Escolha o tema que mais pede clareza agora. Os 3 Arcanos vão falar deste momento, neste tema.</p>
+          <p class="sub">Escolha o tema que mais pede clareza agora. As 3 consciências vão falar deste momento, neste tema.</p>
           <div class="themes" id="themes"></div>
           <div class="field" id="customThemeWrap" style="display:none;margin-top:16px">
             <label for="customTheme">Qual é o tema? Escreva com as suas palavras</label>
@@ -591,25 +591,25 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
         <!-- STEP 3 : CONTEXT -->
         <div class="wiz-panel" data-panel="3">
           <h3>5 perguntas de contexto</h3>
-          <p class="sub">A leitura não acontece no vazio: ela junta os Arcanos com a sua história real. Responda com fatos, não com o que você acha que “deveria” ser. A primeira é a única obrigatória — mas quanto mais concreto, mais clara fica a leitura.</p>
+          <p class="sub">A leitura não acontece no vazio: ela junta as consciências com a sua história real. Responda com fatos, não com o que você acha que “deveria” ser. A primeira é a única obrigatória — mas quanto mais concreto, mais clara fica a leitura.</p>
           <div class="field"><label for="q1">1 · O que está acontecendo agora, neste tema? *</label><textarea id="q1" aria-label="Pergunta 1: o que está acontecendo agora neste tema" placeholder="Descreva a situação como ela é hoje, em poucas linhas…"></textarea></div>
           <div class="field"><label for="q2">2 · Há quanto tempo isso se mantém ou se repete?</label><textarea id="q2" aria-label="Pergunta 2: há quanto tempo isso se mantém ou se repete" placeholder="Ex.: faz uns 8 meses; ou: acontece toda vez que…"></textarea></div>
           <div class="field"><label for="q3">3 · O que você já tentou fazer a respeito?</label><textarea id="q3" aria-label="Pergunta 3: o que você já tentou fazer a respeito" placeholder="O que já foi tentado — e o que aconteceu…"></textarea></div>
           <div class="field"><label for="q4">4 · O que isso mais te custa hoje?</label><textarea id="q4" aria-label="Pergunta 4: o que isso mais te custa hoje" placeholder="Tempo, dinheiro, sono, paz, uma relação…"></textarea></div>
           <div class="field"><label for="q5">5 · Se esta leitura trouxer clareza, o que mudaria na prática?</label><textarea id="q5" aria-label="Pergunta 5: o que mudaria na prática com clareza" placeholder="Uma decisão, um hábito, uma conversa…"></textarea></div>
-          <div class="wiz-nav"><button class="btn btn-ghost" data-back="2">← Voltar</button><button class="btn btn-deep" id="toStep4">Ir para os Arcanos →</button></div>
+          <div class="wiz-nav"><button class="btn btn-ghost" data-back="2">← Voltar</button><button class="btn btn-deep" id="toStep4">Ir para as consciências →</button></div>
         </div>
 
         <!-- STEP 4 : CARDS -->
         <div class="wiz-panel" data-panel="4">
-          <h3>Escolha 3 Arcanos</h3>
-          <p class="sub">As 22 cartas estão viradas e embaralhadas. Respire, pense no seu tema e toque em 3 cartas, na ordem: a 1ª é o <strong>Desafio</strong>, a 2ª o <strong>Desenvolvimento</strong> e a 3ª o <strong>Direcionamento</strong>. Ao tocar, cada carta vira e mostra o Arcano que você escolheu.</p>
+          <h3>Escolha 3 consciências</h3>
+          <p class="sub">As 22 consciências estão viradas. Respire, pense no seu tema e toque em 3, na ordem: a 1ª é o <strong>Desafio</strong>, a 2ª o <strong>Desenvolvimento</strong> e a 3ª o <strong>Direcionamento</strong>. Ao tocar, cada uma vira e mostra a consciência que você escolheu — e o tema dela.</p>
           <div class="pick-status">
             <div class="pick-slot" id="slot0"><small>1 · Desafio</small><b>—</b></div>
             <div class="pick-slot" id="slot1"><small>2 · Desenvolvimento</small><b>—</b></div>
             <div class="pick-slot" id="slot2"><small>3 · Direcionamento</small><b>—</b></div>
           </div>
-          <div class="deck" id="deck" role="group" aria-label="Cartas viradas para escolha"></div>
+          <div class="deck" id="deck" role="group" aria-label="Consciências viradas para escolha"></div>
           <div class="wiz-nav">
             <button class="btn btn-ghost" data-back="3">← Voltar</button>
             <span style="display:flex;gap:10px;flex-wrap:wrap">
@@ -652,7 +652,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
     </div>
     <div class="vs-grid">
       <div class="vs-card">
-        <h3>O momento — os 3 Arcanos</h3>
+        <h3>O momento — as 3 consciências</h3>
         <p>Escolhidos na hora, para a sua pergunta. Eles respondem ao agora:</p>
         <ul>
           <li><strong>Desafio</strong> — onde o movimento trava neste tema</li>
@@ -673,8 +673,8 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
       </div>
     </div>
     <div class="cross-note">
-      <h3>O cruzamento — e o Arcano em oculto</h3>
-      <p>Quando o mesmo tema aparece no momento e no fundo ao mesmo tempo, ele ganha força: é o <strong>Arcano em oculto</strong> — a ideia mais forte da leitura, para testar com fatos. Quando duas partes puxam para lados opostos, aparece uma <strong>tensão</strong> — e ela vira pergunta, nunca sentença. Na sua leitura, você vê só as conclusões: o que cada parte significa e o que fazer com ela, em palavras claras e diretas.</p>
+      <h3>O cruzamento — e a consciência em oculto</h3>
+      <p>Quando o mesmo tema aparece no momento e no fundo ao mesmo tempo, ele ganha força: é a <strong>consciência em oculto</strong> — a ideia mais forte da leitura, para testar com fatos. Quando duas partes puxam para lados opostos, aparece uma <strong>tensão</strong> — e ela vira pergunta, nunca sentença. Na sua leitura, você vê só as conclusões: o que cada parte significa e o que fazer com ela, em palavras claras e diretas.</p>
     </div>
 
     <div class="orrei-band">
@@ -692,8 +692,8 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Arquitetura das 22 Consciências Humanas</p>
-      <h2>22 Arcanos, 22 estados de consciência</h2>
-      <p>No livro, nenhum Arcano é identidade nem sentença: são estados pelos quais a consciência passa. Você não “é” uma carta — você está nela, neste tema, neste momento.</p>
+      <h2>22 consciências, 22 estados</h2>
+      <p>No livro, nenhuma consciência é identidade nem sentença: são estados pelos quais você passa. Você não “é” um estado — você está nele, neste tema, neste momento.</p>
     </div>
     <div class="arc-grid" id="arcGrid"></div>
   </div>
@@ -706,7 +706,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
       <p class="kicker">O livro</p>
       <h2>Tarot e as 22 Consciências Humanas</h2>
       <p class="quote">“Tarot para observar, não prever. Clareza para decidir com autonomia.”</p>
-      <p>A obra de <strong>Jotta Satory Santos</strong> apresenta os 22 Arcanos Maiores como 22 Estados de Consciência e um caminho prático para atravessá-los: o ciclo <strong>O.R.R.E.I.</strong>, uma jornada de 22 dias, um diário de consciência e o mapa pessoal dos 22 estados. Esta página é a porta de entrada desse método — a mesma leitura que fundamenta o trabalho de Taroterapia / Jornada da Alma.</p>
+      <p>A obra de <strong>Jotta Satory Santos</strong> apresenta os 22 Arcanos Maiores do tarô como 22 Estados de Consciência e um caminho prático para atravessá-los: o ciclo <strong>O.R.R.E.I.</strong>, uma jornada de 22 dias, um diário de consciência e o mapa pessoal dos 22 estados. Esta página é a porta de entrada desse método — a mesma leitura que fundamenta o trabalho de Taroterapia / Jornada da Alma.</p>
       <p>Quer conhecer o livro e acompanhar a Jornada de 22 Dias? Fale direto no perfil:</p>
       <p style="margin-top:16px"><a class="btn btn-deep" href="https://www.instagram.com/jottasatorysantos/" target="_blank" rel="noopener">@jottasatorysantos no Instagram ↗</a></p>
     </div>
@@ -714,7 +714,7 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
       <p class="kicker">Perguntas frequentes</p>
       <details>
         <summary>Isso é uma previsão do futuro?</summary>
-        <p>Não. Aqui o tarot é uma linguagem de observação: os Arcanos descrevem estados de consciência no presente e geram hipóteses a serem testadas no experimento de 7 dias. Nenhuma carta decide por você.</p>
+        <p>Não. Aqui o tarot é uma linguagem de observação: as consciências descrevem estados no presente e geram hipóteses a serem testadas no experimento de 7 dias. Nenhuma consciência decide por você.</p>
       </details>
       <details>
         <summary>De onde saem as conclusões da leitura?</summary>
@@ -729,8 +729,8 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
         <p>Uma única micro ação, ligada ao seu Direcionamento, repetida 1 vez por dia durante 7 dias, com registro diário. O sucesso é medido pela execução — fez ou não fez — não pelo resultado. É o passo “Experimentar” do ciclo O.R.R.E.I. em prática.</p>
       </details>
       <details>
-        <summary>Posso ter uma leitura aprofundada, com revisão humana?</summary>
-        <p>Sim. Baixe ou copie o seu mapa ao final da leitura e envie pelo Instagram <a href="https://www.instagram.com/jottasatorysantos/" target="_blank" rel="noopener">@jottasatorysantos</a> — a leitura aprofundada passa por revisão humana antes de ser entregue, como manda o método.</p>
+        <summary>Posso ter o Mapa Completo, com revisão humana?</summary>
+        <p>Sim. Ao final da leitura gratuita, o botão do WhatsApp já leva o seu resumo: o <strong>Mapa Completo com revisão humana</strong> sai de R$ 97 por <strong>R$ 67 no lançamento</strong>, pago via Pix, e você recebe o link que abre o mapa inteiro — com revisão humana, PDF e check-in no Dia 7.</p>
       </details>
     </div>
   </div>
@@ -758,28 +758,28 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
 <script>
 /* ================= DATA: 22 ARCANA AS STATES OF CONSCIOUSNESS ================= */
 var ARCANA = [
- {n:0, r:"0", name:"O Louco", state:"Abertura e Salto", desc:"O estado de começar sem garantias: curiosidade viva, leveza e disposição para o novo — antes de qualquer mapa.", shadow:"Agir sem olhar onde pisa, confundindo liberdade com fuga.", exp:"Reservar 10 minutos para explorar, sem objetivo, uma possibilidade nova ligada ao tema — e anotar o que aparecer."},
- {n:1, r:"I", name:"O Mago", state:"Possibilidade e Iniciativa", desc:"O estado de perceber os recursos que já estão na mesa e começar com o que se tem, em vez de esperar a condição perfeita.", shadow:"Querer controlar tudo, ou dispersar o foco em começos que não continuam.", exp:"Listar 1 recurso que você já tem e usá-lo por 10 minutos, hoje e nos próximos dias, sem comprar nem preparar nada novo."},
- {n:2, r:"II", name:"A Sacerdotisa", state:"Escuta e Interioridade", desc:"O estado do silêncio fértil: saber que ainda não é hora de agir, e sim de escutar o que está por baixo do ruído.", shadow:"Guardar tudo para si até virar peso; esperar um sinal que nunca chega.", exp:"Escrever por 5 minutos, sem parar, o que você já sabe sobre o tema mas ainda não disse em voz alta."},
- {n:3, r:"III", name:"A Imperatriz", state:"Nutrição", desc:"O estado de gerar e cuidar: dar forma, tempo e alimento ao que está nascendo, com prazer e sem pressa.", shadow:"Cuidar de todos e esquecer de si; ou gerar ideias sem parar e não sustentar nenhuma.", exp:"Dedicar 15 minutos a cuidar de uma única coisa em gestação no tema — regar o que já existe, sem plantar nada novo."},
- {n:4, r:"IV", name:"O Imperador", state:"Estrutura e Ordem", desc:"O estado de construir base: regras claras, limites, rotina e responsabilidade pelo próprio território.", shadow:"Rigidez, controle excessivo e a crença de que estrutura é o mesmo que valor.", exp:"Definir 1 regra simples e visível para o tema (um horário, um limite, um lugar) e cumpri-la no dia."},
- {n:5, r:"V", name:"O Hierofante", state:"Sentido e Transmissão", desc:"O estado de organizar o que se sabe em ensinamento: tradição, método e a ponte entre experiência e palavra.", shadow:"Apegar-se à regra pela regra, ou buscar fora uma autoridade para decidir por você.", exp:"Escrever em 3 linhas o que você já aprendeu com este tema — como se fosse ensinar a alguém que começa agora."},
- {n:6, r:"VI", name:"Os Enamorados", state:"Escolha e Valores", desc:"O estado de decidir entre caminhos assumindo o custo da escolha, sem delegar a decisão a terceiros.", shadow:"Adiar a escolha para não perder nada — e perder tempo, que é o que havia de mais caro.", exp:"Escrever os 2 caminhos em aberto e, ao lado de cada um, o custo real de escolhê-lo. Só escrever, sem decidir ainda."},
- {n:7, r:"VII", name:"O Carro", state:"Direção e Movimento", desc:"O estado de tomar as rédeas: forças opostas alinhadas por uma direção clara, e o corpo em movimento.", shadow:"Acelerar sem direção, ou disputar consigo mesmo para onde ir.", exp:"Definir a única prioridade do dia neste tema e mover 1 passo concreto em direção a ela, por menor que seja."},
- {n:8, r:"VIII", name:"A Justiça", state:"Verdade e Equilíbrio", desc:"O estado de olhar os fatos com imparcialidade: pesar, medir e assumir a própria parte em cada resultado.", shadow:"Julgar-se sem piedade, ou cobrar do outro uma conta que também é sua.", exp:"Fazer uma conta honesta do tema em números ou fatos (valores, datas, vezes) e anotar o que os dados mostram."},
- {n:9, r:"IX", name:"O Eremita", state:"Recolhimento e Busca", desc:"O estado de se retirar para enxergar: menos estímulo, mais lanterna — a resposta procurada amadurece no silêncio.", shadow:"Isolar-se a ponto de desaparecer, ou usar a pausa como esconderijo permanente.", exp:"Ficar 15 minutos sem telas, só com um caderno, e anotar a primeira resposta honesta à pergunta do tema."},
+ {n:0, r:"0", name:"O Louco", state:"Abertura", desc:"O estado de começar sem garantias: curiosidade viva, leveza e disposição para o novo — antes de qualquer mapa.", shadow:"Agir sem olhar onde pisa, confundindo liberdade com fuga.", exp:"Reservar 10 minutos para explorar, sem objetivo, uma possibilidade nova ligada ao tema — e anotar o que aparecer."},
+ {n:1, r:"I", name:"O Mago", state:"Possibilidade/Iniciativa", desc:"O estado de perceber os recursos que já estão na mesa e começar com o que se tem, em vez de esperar a condição perfeita.", shadow:"Querer controlar tudo, ou dispersar o foco em começos que não continuam.", exp:"Listar 1 recurso que você já tem e usá-lo por 10 minutos, hoje e nos próximos dias, sem comprar nem preparar nada novo."},
+ {n:2, r:"II", name:"A Sacerdotisa", state:"Escuta/Interioridade", desc:"O estado do silêncio fértil: saber que ainda não é hora de agir, e sim de escutar o que está por baixo do ruído.", shadow:"Guardar tudo para si até virar peso; esperar um sinal que nunca chega.", exp:"Escrever por 5 minutos, sem parar, o que você já sabe sobre o tema mas ainda não disse em voz alta."},
+ {n:3, r:"III", name:"A Imperatriz", state:"Nutrição/Criação", desc:"O estado de gerar e cuidar: dar forma, tempo e alimento ao que está nascendo, com prazer e sem pressa.", shadow:"Cuidar de todos e esquecer de si; ou gerar ideias sem parar e não sustentar nenhuma.", exp:"Dedicar 15 minutos a cuidar de uma única coisa em gestação no tema — regar o que já existe, sem plantar nada novo."},
+ {n:4, r:"IV", name:"O Imperador", state:"Estrutura/Autoridade", desc:"O estado de construir base: regras claras, limites, rotina e responsabilidade pelo próprio território.", shadow:"Rigidez, controle excessivo e a crença de que estrutura é o mesmo que valor.", exp:"Definir 1 regra simples e visível para o tema (um horário, um limite, um lugar) e cumpri-la no dia."},
+ {n:5, r:"V", name:"O Hierofante", state:"Significado", desc:"O estado de organizar o que se sabe em ensinamento: tradição, método e a ponte entre experiência e palavra.", shadow:"Apegar-se à regra pela regra, ou buscar fora uma autoridade para decidir por você.", exp:"Escrever em 3 linhas o que você já aprendeu com este tema — como se fosse ensinar a alguém que começa agora."},
+ {n:6, r:"VI", name:"Os Enamorados", state:"Escolha", desc:"O estado de decidir entre caminhos assumindo o custo da escolha, sem delegar a decisão a terceiros.", shadow:"Adiar a escolha para não perder nada — e perder tempo, que é o que havia de mais caro.", exp:"Escrever os 2 caminhos em aberto e, ao lado de cada um, o custo real de escolhê-lo. Só escrever, sem decidir ainda."},
+ {n:7, r:"VII", name:"O Carro", state:"Direção", desc:"O estado de tomar as rédeas: forças opostas alinhadas por uma direção clara, e o corpo em movimento.", shadow:"Acelerar sem direção, ou disputar consigo mesmo para onde ir.", exp:"Definir a única prioridade do dia neste tema e mover 1 passo concreto em direção a ela, por menor que seja."},
+ {n:8, r:"VIII", name:"A Justiça", state:"Responsabilidade", desc:"O estado de olhar os fatos com imparcialidade: pesar, medir e assumir a própria parte em cada resultado.", shadow:"Julgar-se sem piedade, ou cobrar do outro uma conta que também é sua.", exp:"Fazer uma conta honesta do tema em números ou fatos (valores, datas, vezes) e anotar o que os dados mostram."},
+ {n:9, r:"IX", name:"O Eremita", state:"Investigação", desc:"O estado de se retirar para enxergar: menos estímulo, mais lanterna — a resposta procurada amadurece no silêncio.", shadow:"Isolar-se a ponto de desaparecer, ou usar a pausa como esconderijo permanente.", exp:"Ficar 15 minutos sem telas, só com um caderno, e anotar a primeira resposta honesta à pergunta do tema."},
  {n:10, r:"X", name:"A Roda da Fortuna", state:"Ciclicidade", desc:"Ciclicidade é isto: os mesmos ciclos se repetindo — fases que sobem, descem e voltam. Nada está parado, e o mesmo movimento que derruba é o que levanta em outro giro.", shadow:"Viver refém do ciclo — euforia na subida, paralisia na descida.", exp:"Anotar, no fim do dia, em que ponto do ciclo você esteve hoje neste tema (subindo, no alto, descendo, embaixo) — só registrar."},
- {n:11, r:"XI", name:"A Força", state:"Coragem Serena", desc:"O estado de dominar o impulso sem violência: firmeza com doçura, inclusive diante da própria fera interna.", shadow:"Alternar entre se calar por tempo demais e explodir de uma vez.", exp:"Quando o impulso forte aparecer, esperar 10 minutos antes de responder ou agir — e anotar o que mudou nesse intervalo."},
- {n:12, r:"XII", name:"O Enforcado", state:"Pausa e Nova Perspectiva", desc:"O estado de suspender a ação para ver de outro ângulo: a pausa que não é derrota, é mudança de ponto de vista.", shadow:"Sacrificar-se sem necessidade, esperando que a pausa sozinha resolva.", exp:"Descrever o problema de cabeça para baixo: escrever como ele pareceria se fosse, na verdade, um sinal de proteção."},
- {n:13, r:"XIII", name:"A Morte", state:"Fim e Transição", desc:"O estado de encerrar o que já acabou: luto honesto pelo ciclo que fecha, para o espaço do próximo existir.", shadow:"Segurar o que já terminou, ou cortar tudo de uma vez para não sentir o fim.", exp:"Escolher 1 coisa pequena ligada ao tema que já acabou e encerrá-la formalmente hoje (arquivar, devolver, deletar, dizer)."},
- {n:14, r:"XIV", name:"A Temperança", state:"Dosagem e Alquimia", desc:"O estado de misturar na medida certa: paciência ativa, ajustes finos e ritmo sustentável.", shadow:"Excesso de cautela que vira estagnação, ou misturar tudo sem critério.", exp:"Reduzir pela metade uma ação exagerada do tema — ou dobrar uma ação tímida demais — e observar o efeito no dia."},
- {n:15, r:"XV", name:"O Diabo", state:"Vínculo e Aprisionamento", desc:"O estado de enxergar o vínculo que prende: um padrão, uma cobrança ou um prazer que passou a custar a liberdade.", shadow:"Tratar a prisão como se fosse o seu jeito de ser — ou amor, ou trabalho.", exp:"Anotar cada vez que o padrão aparecer no dia, na hora em que aparecer, sem tentar mudar nada — só registrar."},
- {n:16, r:"XVI", name:"A Torre", state:"Ruptura e Verdade", desc:"O estado em que a estrutura falsa cai: desconfortável, mas é a verdade retirando o que não se sustentava.", shadow:"Reconstruir correndo a mesma estrutura, só para não olhar o escombro.", exp:"Escrever 1 verdade incômoda sobre o tema que você vem evitando nomear — em uma frase, só para você."},
- {n:17, r:"XVII", name:"A Estrela", state:"Esperança e Inspiração", desc:"O estado de recuperar a fé no caminho depois da queda: vulnerabilidade serena e um norte que volta a brilhar.", shadow:"Esperar a inspiração como quem espera permissão, e adiar o primeiro passo.", exp:"Dar 1 passo mínimo e visível em direção ao que você espera — tão pequeno que não haja desculpa para não fazer."},
- {n:18, r:"XVIII", name:"A Lua", state:"Inconsciente e Névoa", desc:"O estado de atravessar o que não está claro: medos, sonhos e projeções pedindo luz antes da decisão.", shadow:"Tomar o medo por intuição, ou a fantasia por fato.", exp:"Anotar, ao acordar ou antes de dormir, as imagens e sensações que o tema desperta — sem interpretar, só coletar."},
- {n:19, r:"XIX", name:"O Sol", state:"Clareza e Vitalidade", desc:"O estado de ver com luz plena: alegria simples, verdade dita ao ar livre e disposição que se renova.", shadow:"Evitar qualquer sombra em nome do otimismo, ou expor-se sem filtro.", exp:"Dizer ou mostrar, de forma simples e direta, uma coisa verdadeira sobre o tema que estava guardada."},
- {n:20, r:"XX", name:"O Julgamento", state:"Despertar e Chamado", desc:"O estado de ouvir o chamado interno e responder: rever a história inteira e levantar-se dela com um sentido novo.", shadow:"Repetir a própria condenação, ou esperar um veredito que venha de fora.", exp:"Escrever uma carta curta (sem enviar) resumindo o que este ciclo do tema te ensinou e o que você decide levar dele."},
- {n:21, r:"XXI", name:"O Mundo", state:"Integração e Completude", desc:"O estado de fechar o ciclo inteiro: as partes se encaixam, e a experiência vira pertencimento e repertório.", shadow:"Querer permanecer no ciclo concluído, com medo do próximo começo.", exp:"Listar o que este ciclo já te deu de concreto (aprendizados, pessoas, recursos) e agradecer a 1 pessoa envolvida."}
+ {n:11, r:"XI", name:"A Força", state:"Presença/Regulação", desc:"O estado de dominar o impulso sem violência: firmeza com doçura, inclusive diante da própria fera interna.", shadow:"Alternar entre se calar por tempo demais e explodir de uma vez.", exp:"Quando o impulso forte aparecer, esperar 10 minutos antes de responder ou agir — e anotar o que mudou nesse intervalo."},
+ {n:12, r:"XII", name:"O Enforcado", state:"Rendição/Perspectiva", desc:"O estado de suspender a ação para ver de outro ângulo: a pausa que não é derrota, é mudança de ponto de vista.", shadow:"Sacrificar-se sem necessidade, esperando que a pausa sozinha resolva.", exp:"Descrever o problema de cabeça para baixo: escrever como ele pareceria se fosse, na verdade, um sinal de proteção."},
+ {n:13, r:"XIII", name:"A Morte", state:"Transição", desc:"O estado de encerrar o que já acabou: luto honesto pelo ciclo que fecha, para o espaço do próximo existir.", shadow:"Segurar o que já terminou, ou cortar tudo de uma vez para não sentir o fim.", exp:"Escolher 1 coisa pequena ligada ao tema que já acabou e encerrá-la formalmente hoje (arquivar, devolver, deletar, dizer)."},
+ {n:14, r:"XIV", name:"A Temperança", state:"Integração", desc:"O estado de misturar na medida certa: paciência ativa, ajustes finos e ritmo sustentável.", shadow:"Excesso de cautela que vira estagnação, ou misturar tudo sem critério.", exp:"Reduzir pela metade uma ação exagerada do tema — ou dobrar uma ação tímida demais — e observar o efeito no dia."},
+ {n:15, r:"XV", name:"O Diabo", state:"Vínculo", desc:"O estado de enxergar o vínculo que prende: um padrão, uma cobrança ou um prazer que passou a custar a liberdade.", shadow:"Tratar a prisão como se fosse o seu jeito de ser — ou amor, ou trabalho.", exp:"Anotar cada vez que o padrão aparecer no dia, na hora em que aparecer, sem tentar mudar nada — só registrar."},
+ {n:16, r:"XVI", name:"A Torre", state:"Desconstrução", desc:"O estado em que a estrutura falsa cai: desconfortável, mas é a verdade retirando o que não se sustentava.", shadow:"Reconstruir correndo a mesma estrutura, só para não olhar o escombro.", exp:"Escrever 1 verdade incômoda sobre o tema que você vem evitando nomear — em uma frase, só para você."},
+ {n:17, r:"XVII", name:"A Estrela", state:"Orientação", desc:"O estado de recuperar a fé no caminho depois da queda: vulnerabilidade serena e um norte que volta a brilhar.", shadow:"Esperar a inspiração como quem espera permissão, e adiar o primeiro passo.", exp:"Dar 1 passo mínimo e visível em direção ao que você espera — tão pequeno que não haja desculpa para não fazer."},
+ {n:18, r:"XVIII", name:"A Lua", state:"Incerteza", desc:"O estado de atravessar o que não está claro: medos, sonhos e projeções pedindo luz antes da decisão.", shadow:"Tomar o medo por intuição, ou a fantasia por fato.", exp:"Anotar, ao acordar ou antes de dormir, as imagens e sensações que o tema desperta — sem interpretar, só coletar."},
+ {n:19, r:"XIX", name:"O Sol", state:"Clareza", desc:"O estado de ver com luz plena: alegria simples, verdade dita ao ar livre e disposição que se renova.", shadow:"Evitar qualquer sombra em nome do otimismo, ou expor-se sem filtro.", exp:"Dizer ou mostrar, de forma simples e direta, uma coisa verdadeira sobre o tema que estava guardada."},
+ {n:20, r:"XX", name:"O Julgamento", state:"Despertar", desc:"O estado de ouvir o chamado interno e responder: rever a história inteira e levantar-se dela com um sentido novo.", shadow:"Repetir a própria condenação, ou esperar um veredito que venha de fora.", exp:"Escrever uma carta curta (sem enviar) resumindo o que este ciclo do tema te ensinou e o que você decide levar dele."},
+ {n:21, r:"XXI", name:"O Mundo", state:"Integração Plena", desc:"O estado de fechar o ciclo inteiro: as partes se encaixam, e a experiência vira pertencimento e repertório.", shadow:"Querer permanecer no ciclo concluído, com medo do próximo começo.", exp:"Listar o que este ciclo já te deu de concreto (aprendizados, pessoas, recursos) e agradecer a 1 pessoa envolvida."}
 ];
 var ARC_SLUG=["louco","mago","sacerdotisa","imperatriz","imperador","hierofante","enamorados","carro","justica","eremita","roda-da-fortuna","forca","enforcado","morte","temperanca","diabo","torre","estrela","lua","sol","julgamento","mundo"];
 function arcImg(n){ return "arcanos/"+(n<10?"0":"")+n+"-"+ARC_SLUG[n]+".jpg"; }
@@ -794,7 +794,7 @@ var ARC_EXTRA = {
  5:{pot:"Sentido e método: transformar experiência em caminho organizado e ensinável.", hip:"pode faltar um método próprio — ou sobrar dependência de uma autoridade externa para decidir.", perg:"O que este tema já me ensinou que eu ainda não organizei?", act:"Escrever em 3 linhas o que o tema já ensinou"},
  6:{pot:"Escolha consciente: decidir entre caminhos assumindo o custo de cada um.", hip:"uma escolha adiada pode estar custando mais do que custaria escolher.", perg:"Entre quais caminhos estou dividido(a) — e qual é o custo real de cada um?", act:"Escrever os 2 caminhos em aberto e o custo de cada um"},
  7:{pot:"Direção e movimento: alinhar as forças por uma prioridade clara e avançar.", hip:"pode haver energia de sobra e direção de menos: movimento sem prioridade não vira avanço.", perg:"Qual é a única prioridade deste tema hoje — e o próximo passo concreto?", act:"Dar um passo concreto na prioridade do dia"},
- 8:{pot:"Verdade e equilíbrio: olhar os fatos com imparcialidade e assumir a própria parte.", hip:"uma conta honesta, sem enfeite, pode mostrar onde está o desequilíbrio real.", perg:"O que os fatos — números, datas, vezes — mostram sobre este tema?", act:"Fazer a conta honesta do tema, em fatos e números"},
+ 8:{pot:"Responsabilidade: olhar os fatos com imparcialidade e assumir a própria parte.", hip:"uma conta honesta, sem enfeite, pode mostrar onde está o desequilíbrio real.", perg:"O que os fatos — números, datas, vezes — mostram sobre este tema?", act:"Fazer a conta honesta do tema, em fatos e números"},
  9:{pot:"Recolhimento fértil: enxergar melhor com menos estímulo e mais silêncio.", hip:"a resposta pode estar pedindo pausa e distância, não mais estímulo.", perg:"O que eu enxergaria neste tema se ficasse um tempo em silêncio com ele?", act:"Ficar 15 minutos sem telas, só com um caderno"},
  10:{pot:"Leitura de ciclos: reconhecer em que ponto do giro você está e agir de acordo com ele.", hip:"parte do que parece travamento pode ser fase de um ciclo — e cada fase pede uma resposta diferente.", perg:"Em que ponto do ciclo este tema está agora — subida, alto, descida ou fundo?", act:"Registrar em que ponto do ciclo você esteve hoje"},
  11:{pot:"Coragem serena: firmeza com doçura, dominando o impulso sem violência.", hip:"o impulso pode estar sendo segurado por tempo demais, até virar explosão — a força aqui é dosagem, não contenção.", perg:"Onde estou alternando entre me calar demais e explodir de uma vez?", act:"Esperar 10 minutos antes de responder ao impulso forte"},
@@ -1184,7 +1184,7 @@ $("toStep3").addEventListener("click", function(){
   goTo(3);
 });
 $("toStep4").addEventListener("click", function(){
-  if(!$("q1").value.trim()){ showErr("Responda pelo menos a pergunta 1 — sem o contexto, os Arcanos não têm com o que cruzar."); return; }
+  if(!$("q1").value.trim()){ showErr("Responda pelo menos a pergunta 1 — sem o contexto, as consciências não têm com o que cruzar."); return; }
   buildDeck(); goTo(4);
 });
 
@@ -1194,7 +1194,7 @@ function markSlot(i, num){
   var slot=$("slot"+i);
   slot.classList.add("filled");
   var a=(num===undefined||num===null)?null:arcByNum(num);
-  slot.querySelector("b").textContent=a?(a.r+" · "+a.name+" ✓"):"Carta escolhida ✓";
+  slot.querySelector("b").textContent=a?(a.state+" ✓"):"Consciência escolhida ✓";
 }
 function pickCard(b, num){
   if(state.picks.length>=3 || b.classList.contains("picked")) return;
@@ -1202,7 +1202,7 @@ function pickCard(b, num){
   if(img && !img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-src"));
   b.classList.add("picked");
   var a=arcByNum(num);
-  if(a) b.setAttribute("aria-label","Arcano "+a.r+" "+a.name+" escolhido");
+  if(a) b.setAttribute("aria-label",a.state+" escolhida");
   state.picks.push(num);
   markSlot(state.picks.length-1, num);
   if(state.picks.length===3) $("reveal").disabled=false;
@@ -1215,8 +1215,8 @@ function buildDeck(){
   state.deckOrder.forEach(function(num, idx){
     var b=document.createElement("button");
     var a=arcByNum(num);
-    b.type="button"; b.className="cardback"; b.setAttribute("aria-label","Carta virada "+(idx+1)+" de 22");
-    b.innerHTML='<span class="card-inner"><span class="card-back"></span><span class="card-face"><img data-src="'+arcImg(num)+'" alt="Ilustração do Arcano '+a.r+' '+a.name+'"><span class="card-name">'+a.r+' · '+a.name+'</span></span></span>';
+    b.type="button"; b.className="cardback"; b.setAttribute("aria-label","Consciência virada "+(idx+1)+" de 22");
+    b.innerHTML='<span class="card-inner"><span class="card-back"></span><span class="card-face"><img data-src="'+arcImg(num)+'" alt="Ilustração da consciência '+a.state+'"><span class="card-name">'+a.state+'</span></span></span>';
     b.addEventListener("click", function(){ pickCard(b, num); });
     deck.appendChild(b);
   });
@@ -1233,7 +1233,7 @@ function applyPicks(){
       var img=btn.querySelector("img");
       if(img && !img.getAttribute("src")) img.setAttribute("src", img.getAttribute("data-src"));
       var a=arcByNum(num);
-      if(a) btn.setAttribute("aria-label","Arcano "+a.r+" "+a.name+" escolhido");
+      if(a) btn.setAttribute("aria-label",a.state+" escolhida");
     }
     markSlot(i, num);
   });
@@ -1359,7 +1359,7 @@ $("closeTxt").addEventListener("click", function(){ $("txtPanel").style.display=
   var grid=$("arcGrid");
   ARCANA.forEach(function(a){
     var d=document.createElement("article"); d.className="arc-card";
-    d.innerHTML='<span class="roman">'+a.r+' · '+(a.n===0?"0 / 22":a.n)+'</span><h3>'+a.name+'</h3><span class="state">'+a.state+'</span><p>'+a.desc+'</p>';
+    d.innerHTML='<span class="roman">'+a.r+' · '+(a.n===0?"0 / 22":a.n)+' no livro</span><h3>'+a.state+'</h3><span class="state">'+a.name+'</span><p>'+a.desc+'</p>';
     grid.appendChild(d);
   });
 })();
@@ -1367,7 +1367,7 @@ $("closeTxt").addEventListener("click", function(){ $("txtPanel").style.display=
 /* ================= REPORT GENERATION ================= */
 var lastReportText="";
 function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function arcLabel(obj){ return obj.r+" · "+obj.name; }
+function arcLabel(obj){ return obj.state+" ("+obj.r+" · "+obj.name+" no livro)"; }
 function packRaw(raw){
   var a=reduceArcano(raw), r=reduceRoot(raw);
   return {raw:raw, arc:a.value, arcSteps:a.steps, root:r.value, rootSteps:r.steps, master:r.master, arcObj:arcByNum(a.value===22?0:a.value), rootObj:arcByNum(r.value)};
@@ -1438,9 +1438,9 @@ function renderReport(){
     add(s.arc, viaNames[s.label]||s.label, "fundo");
     if(s.root!==normA(s.arc)) add(s.root, viaNames[s.label]||s.label, "fundo");
   });
-  add(tri.arc, "a direção geral dos três Arcanos", "momento");
-  if(tri.root!==normA(tri.arc)) add(tri.root, "a direção geral dos três Arcanos", "momento");
-  triad.forEach(function(a,i){ add(a.n, "a carta de "+posNames[i]+" que você escolheu", "momento"); });
+  add(tri.arc, "a direção geral das três consciências", "momento");
+  if(tri.root!==normA(tri.arc)) add(tri.root, "a direção geral das três consciências", "momento");
+  triad.forEach(function(a,i){ add(a.n, "a consciência do "+posNames[i]+" que você escolheu", "momento"); });
   var crossings=[];
   Object.keys(appear).forEach(function(k){
     var seen={}, uniq=[];
@@ -1482,12 +1482,12 @@ function renderReport(){
   if(num.mot.root!==num.img.root){
     pairs.push({
       title: arcLabel(num.mot.rootObj)+" × "+arcLabel(num.img.rootObj)+" — por dentro × por fora",
-      txt: "Por dentro, "+arcLabel(num.mot.rootObj)+" · "+num.mot.rootObj.state+" ("+stateGloss(num.mot.rootObj)+"); por fora, "+arcLabel(num.img.rootObj)+" · "+num.img.rootObj.state+" ("+stateGloss(num.img.rootObj)+"). Quando o impulso interno e a forma de se apresentar puxam para lados diferentes, sustentar a imagem vira custo. Pergunta para testar: onde a sua forma de se mostrar está pedindo mais do que a sua motivação sustenta?"
+      txt: "Por dentro, "+arcLabel(num.mot.rootObj)+" ("+stateGloss(num.mot.rootObj)+"); por fora, "+arcLabel(num.img.rootObj)+" ("+stateGloss(num.img.rootObj)+"). Quando o impulso interno e a forma de se apresentar puxam para lados diferentes, sustentar a imagem vira custo. Pergunta para testar: onde a sua forma de se mostrar está pedindo mais do que a sua motivação sustenta?"
     });
   }
   pairs.push({
     title: arcLabel(desafio)+" × "+arcLabel(direc)+" — Desafio × Direcionamento",
-    txt: "O Desafio — "+arcLabel(desafio)+" · "+desafio.state+" — nomeia o travamento: "+desafio.shadow+" O Direcionamento — "+arcLabel(direc)+" · "+direc.state+" — abre por "+stateGloss(direc)+". A tensão está em praticar a saída antes de o travamento se resolver por completo. Pergunta para testar: o que muda se o Direcionamento for praticado mesmo com o Desafio ainda presente?"
+    txt: "O Desafio — "+arcLabel(desafio)+" — nomeia o travamento: "+desafio.shadow+" O Direcionamento — "+arcLabel(direc)+" — abre por "+stateGloss(direc)+". A tensão está em praticar a saída antes de o travamento se resolver por completo. Pergunta para testar: o que muda se o Direcionamento for praticado mesmo com o Desafio ainda presente?"
   });
 
   /* --- narrated background layers (Motivação / Imagem) --- */
@@ -1497,11 +1497,11 @@ function renderReport(){
     if(pack.arc!==pack.root){
       var io=pack.arcObj;
       if(io && io.n!==ro.n){
-        interTxt="Antes de "+ro.name+", a leitura passa por "+arcLabel(io)+" · "+io.state+" ("+stateGloss(io)+"). A ideia é que essa etapa pode não ter sido resolvida por completo — e continua presente, por dentro, em "+ro.name+". ";
+        interTxt="Antes de "+ro.name+", a leitura passa por "+arcLabel(io)+" ("+stateGloss(io)+"). A ideia é que essa etapa pode não ter sido resolvida por completo — e continua presente, por dentro, em "+ro.name+". ";
       }
     }
     return {
-      title: titulo+" — "+arcLabel(ro)+" · "+ro.state,
+      title: titulo+" — "+arcLabel(ro),
       corpo: representa+" "+interTxt+"Quem aparece nesta parte da leitura é "+ro.name+" — "+low1(ro.state)+" ("+stateGloss(ro)+").",
       pot: ro.pot, sombra: ro.shadow, conexao: relato, perg: ro.perg
     };
@@ -1523,15 +1523,15 @@ function renderReport(){
       : "Sem o relato da mudança buscada, esta parte fica como fundo geral: observe como "+low1(num.exp.rootObj.state)+" aparece nas suas ações neste tema.");
 
   /* --- shared plain strings (screen and .txt use the same words) --- */
-  var hipoteseTxt="A ideia central é esta: o Desafio — "+arcLabel(desafio)+" · "+desafio.state+" ("+stateGloss(desafio)+") — nomeia onde o movimento trava: "+desafio.shadow+" O Desenvolvimento — "+arcLabel(desenv)+" · "+desenv.state+" ("+stateGloss(desenv)+") — mostra o trabalho em curso: "+low1(desenv.desc)+" E o Direcionamento — "+arcLabel(direc)+" · "+direc.state+" ("+stateGloss(direc)+") — não é uma certeza: é a postura que, se praticada um pouco por dia, destrava o conjunto. Não é defeito de caráter: é um ciclo que se repete — e ciclo se muda com prática, não com culpa.";
-  var sinteseTxt="em "+themeLow+", o desafio agora passa por "+arcLabel(desafio)+" · "+desafio.state+" ("+stateGloss(desafio)+"); o que está se desenvolvendo é "+arcLabel(desenv)+" · "+desenv.state+" ("+stateGloss(desenv)+"); e o direcionamento aponta para "+arcLabel(direc)+" · "+direc.state+" ("+stateGloss(direc)+"). Juntando os três, a direção geral é "+arcLabel(tri.arcObj)+" · "+tri.arcObj.state+" ("+stateGloss(tri.arcObj)+").";
-  var whyTxt="O tarot mostra o momento — os 3 Arcanos escolhidos agora, para este tema. A numerologia mostra o fundo — padrões do seu nome e da sua data que acompanham você em qualquer tema. O cruzamento é quando um tema aparece nos dois: é ali que a leitura ganha força.";
-  var tensionTxt = tension ? ("Por dentro, o que te move é "+arcLabel(tension.a.rootObj)+" · "+tension.a.rootObj.state+" ("+stateGloss(tension.a.rootObj)+"). A sua base é "+arcLabel(tension.b.rootObj)+" · "+tension.b.rootObj.state+" ("+stateGloss(tension.b.rootObj)+"). A pergunta de fundo é: será que parte do que trava em "+themeLow+" nasce do atrito entre o que te move por dentro e a base de que você precisa para se sentir seguro(a)? O experimento de 7 dias serve também para testar isso — com fatos, não com achismo.") : "";
+  var hipoteseTxt="A ideia central é esta: o Desafio — "+arcLabel(desafio)+" ("+stateGloss(desafio)+") — nomeia onde o movimento trava: "+desafio.shadow+" O Desenvolvimento — "+arcLabel(desenv)+" ("+stateGloss(desenv)+") — mostra o trabalho em curso: "+low1(desenv.desc)+" E o Direcionamento — "+arcLabel(direc)+" ("+stateGloss(direc)+") — não é uma certeza: é a postura que, se praticada um pouco por dia, destrava o conjunto. Não é defeito de caráter: é um ciclo que se repete — e ciclo se muda com prática, não com culpa.";
+  var sinteseTxt="em "+themeLow+", o desafio agora passa por "+arcLabel(desafio)+" ("+stateGloss(desafio)+"); o que está se desenvolvendo é "+arcLabel(desenv)+" ("+stateGloss(desenv)+"); e o direcionamento aponta para "+arcLabel(direc)+" ("+stateGloss(direc)+"). Juntando os três, a direção geral é "+arcLabel(tri.arcObj)+" ("+stateGloss(tri.arcObj)+").";
+  var whyTxt="O tarô mostra o momento — as 3 consciências escolhidas agora, para este tema. A numerologia mostra o fundo — padrões do seu nome e da sua data que acompanham você em qualquer tema. O cruzamento é quando um tema aparece nos dois: é ali que a leitura ganha força.";
+  var tensionTxt = tension ? ("Por dentro, o que te move é "+arcLabel(tension.a.rootObj)+" ("+stateGloss(tension.a.rootObj)+"). A sua base é "+arcLabel(tension.b.rootObj)+" ("+stateGloss(tension.b.rootObj)+"). A pergunta de fundo é: será que parte do que trava em "+themeLow+" nasce do atrito entre o que te move por dentro e a base de que você precisa para se sentir seguro(a)? O experimento de 7 dias serve também para testar isso — com fatos, não com achismo.") : "";
   var orrei=[
-    ["O","Observar","Olhe para o Desafio — "+arcLabel(desafio)+" · "+desafio.state+" — no seu tema: onde exatamente esse estado aparece, com fatos?"],
-    ["R","Reconhecer","Admita o padrão de "+arcLabel(desenv)+" · "+desenv.state+" se desenvolvendo — sem se julgar por ele."],
+    ["O","Observar","Olhe para o Desafio — "+arcLabel(desafio)+" — no seu tema: onde exatamente esse estado aparece, com fatos?"],
+    ["R","Reconhecer","Admita o padrão de "+arcLabel(desenv)+" se desenvolvendo — sem se julgar por ele."],
     ["R","Refletir","Junte o momento com o fundo: "+(oculto.length?("o que "+arcLabel(oculto[0].arc)+" · "+oculto[0].arc.state+", que se repete, está tentando mostrar?"):"o que o contraste entre o momento e o fundo revela?")],
-    ["E","Experimentar","A ação de "+arcLabel(direc)+" · "+direc.state+", 1 vez por dia, por 7 dias (abaixo)."],
+    ["E","Experimentar","A ação de "+arcLabel(direc)+", 1 vez por dia, por 7 dias (abaixo)."],
     ["I","Integrar","No 7º dia, leia seus registros e decida com fatos"+(answers[4]?(" — lembrando o que você mesmo(a) escreveu: “"+clip(answers[4],140)+"”"):"")+"."]
   ];
   var expRules=["Mesma ação, 1 vez por dia","7 dias seguidos","Cerca de 20 minutos por dia — ou a versão mínima, de 2 minutos, nos dias difíceis","Registro diário: Fez / Não fez","Sucesso = execução, não resultado"];
@@ -1549,12 +1549,12 @@ function renderReport(){
   if(answers[3]&&answers[4]) conflitoTxt="De um lado, o custo de hoje: “"+clip(answers[3],160)+"”. Do outro, a mudança que você busca: “"+clip(answers[4],160)+"”. O conflito central está no caminho entre os dois: o que mantém a situação de pé é, ao mesmo tempo, o que cobra esse custo.";
   else if(answers[3]) conflitoTxt="O custo declarado é “"+clip(answers[3],160)+"” — é contra esse custo que as ideias desta leitura devem ser testadas.";
   else if(answers[4]) conflitoTxt="A mudança buscada é “"+clip(answers[4],160)+"” — o conflito central é o que, no relato, ainda sustenta a situação como ela está.";
-  else conflitoTxt="Com o que foi informado, o conflito central aparece na própria situação descrita — e as perguntas de investigação de cada Arcano ajudam a nomeá-lo.";
+  else conflitoTxt="Com o que foi informado, o conflito central aparece na própria situação descrita — e as perguntas de investigação de cada consciência ajudam a nomeá-lo.";
 
   /* --- next-cycle questions --- */
   var nextQ=[
     "Depois dos 7 dias de experimento, o que mudou de concreto em "+themeLow+" — e o que continuou exatamente igual?",
-    "A ideia do Desafio — "+arcLabel(desafio)+" · "+desafio.state+" — se confirmou nos fatos? Em que momento ela apareceu?",
+    "A ideia do Desafio — "+arcLabel(desafio)+" — se confirmou nos fatos? Em que momento ela apareceu?",
     "O que os registros diários mostraram sobre "+desenv.name+" se desenvolvendo — houve um dia em que esse estado ficou mais visível?",
     "Relendo o que você escreveu no início (“"+clip(answers[0],120)+"”), o que você leria diferente hoje?",
     "Se a postura de "+direc.name+" virasse uma prática semanal, qual seria o próximo passo?",
@@ -1576,7 +1576,7 @@ function renderReport(){
 
   /* ---- scope notice ---- */
   (function(){
-    var t="O Arcano não é você: ele mostra um jeito de estar e de reagir que está ativo em você, neste tema, neste momento — um Estado de Consciência. Não é quem você é. Tudo o que segue é uma ideia para testar, não uma certeza. Os fatos da sua vida valem mais do que qualquer símbolo: se o símbolo e o fato discordarem, fique com o fato. Este mapa não é diagnóstico nem previsão — é uma linguagem para observar e escolher. A autonomia é o objetivo.";
+    var t="A consciência não é você: ela mostra um jeito de estar e de reagir que está ativo em você, neste tema, neste momento — um Estado de Consciência. Não é quem você é. Tudo o que segue é uma ideia para testar, não uma certeza. Os fatos da sua vida valem mais do que qualquer símbolo: se o símbolo e o fato discordarem, fique com o fato. Este mapa não é diagnóstico nem previsão — é uma linguagem para observar e escolher. A autonomia é o objetivo.";
     sec('<div class="scope-box"><b>Leia antes de tudo</b><p>'+t+'</p></div>',
       "LEIA ANTES DE TUDO\n"+t);
   })();
@@ -1591,20 +1591,20 @@ function renderReport(){
     });
     h+='<h4>O que se repete no seu relato</h4><p>'+esc(padraoTxt)+'</p>';
     h+='<h4>O que está travando</h4><p>'+esc(conflitoTxt)+'</p>';
-    h+='<h4>A pergunta para investigar</h4><p><strong>'+esc(direc.perg)+'</strong> É a pergunta do seu Direcionamento — '+arcLabel(direc)+' · '+direc.state+' — e ela guia o experimento de 7 dias.</p>';
+    h+='<h4>A pergunta para investigar</h4><p><strong>'+esc(direc.perg)+'</strong> É a pergunta do seu Direcionamento — '+arcLabel(direc)+' — e ela guia o experimento de 7 dias.</p>';
     h+='</div>';
-    L.push("", "O que se repete no seu relato", padraoTxt, "", "O que está travando", conflitoTxt, "", "A pergunta para investigar", direc.perg+" (pergunta do Direcionamento — "+arcLabel(direc)+" · "+direc.state+" — guia o experimento de 7 dias.)");
+    L.push("", "O que se repete no seu relato", padraoTxt, "", "O que está travando", conflitoTxt, "", "A pergunta para investigar", direc.perg+" (pergunta do Direcionamento — "+arcLabel(direc)+" — guia o experimento de 7 dias.)");
     sec(h, L.join("\n"));
   })();
 
   /* ---- Como você participou ---- */
   (function(){
-    var intro="Você escolheu 3 cartas viradas, sem ver nomes nem Arcanos: foi a ordem da sua escolha — não a razão procurando a carta “certa” — que definiu cada posição. Cada posição responde a uma pergunta:";
+    var intro="Você escolheu 3 consciências viradas, sem ver temas nem nomes: foi a ordem da sua escolha — não a razão procurando a consciência “certa” — que definiu cada posição. Cada posição responde a uma pergunta:";
     var h='<div class="layer"><span class="layer-tag">A escolha</span><h3>Como você participou</h3><p>'+intro+'</p>';
     var L=["COMO VOCÊ PARTICIPOU", intro];
     triad.forEach(function(a,i){
-      h+='<div class="qa"><b>'+posNames[i]+' — '+posQuestions[i]+'</b><p>Você escolheu '+arcLabel(a)+' · '+a.state+' — '+stateGloss(a)+'.</p></div>';
-      L.push(posNames[i]+" — "+posQuestions[i]+" Você escolheu "+arcLabel(a)+" · "+a.state+" — "+stateGloss(a)+".");
+      h+='<div class="qa"><b>'+posNames[i]+' — '+posQuestions[i]+'</b><p>Você escolheu '+arcLabel(a)+' — '+stateGloss(a)+'.</p></div>';
+      L.push(posNames[i]+" — "+posQuestions[i]+" Você escolheu "+arcLabel(a)+" — "+stateGloss(a)+".");
     });
     h+='</div>';
     sec(h, L.join("\n"));
@@ -1613,16 +1613,16 @@ function renderReport(){
   /* ---- CAMADA 1 ---- */
   (function(){
     var h='<div class="layer"><span class="layer-tag">Leitura de 5 minutos · O essencial</span>';
-    h+='<h3>O momento, em três Arcanos</h3>';
-    h+='<p>Potência é a força de cada Arcano — o que ele ajuda a fazer. Sombra é o risco — o que pode atrapalhar. Ideia para testar é uma ideia para experimentar na sua vida, não uma certeza.</p>';
-    var L=["LEITURA DE 5 MINUTOS — O ESSENCIAL", "O momento, em três Arcanos", "Potência é a força de cada Arcano — o que ele ajuda a fazer. Sombra é o risco — o que pode atrapalhar. Ideia para testar é uma ideia para experimentar na sua vida, não uma certeza.", ""];
+    h+='<h3>O momento, em três consciências</h3>';
+    h+='<p>Potência é a força de cada consciência — o que ela ajuda a fazer. Sombra é o risco — o que pode atrapalhar. Ideia para testar é uma ideia para experimentar na sua vida, não uma certeza.</p>';
+    var L=["LEITURA DE 5 MINUTOS — O ESSENCIAL", "O momento, em três consciências", "Potência é a força de cada consciência — o que ela ajuda a fazer. Sombra é o risco — o que pode atrapalhar. Ideia para testar é uma ideia para experimentar na sua vida, não uma certeza.", ""];
     h+='<div class="triad">'+triad.map(function(a,i){
-      var cab='<img class="tcard-img" src="'+arcImg(a.n)+'" alt="Ilustração do Arcano '+a.r+' '+a.name+'"><span class="pos">'+posNames[i]+'</span><div class="roman">Arcano '+a.r+'</div><h4>'+a.name+'</h4><span class="state">'+a.state+'</span><p class="state-gloss">'+stateGloss(a)+'</p>';
+      var cab='<img class="tcard-img" src="'+arcImg(a.n)+'" alt="Ilustração da consciência '+a.state+'"><span class="pos">'+posNames[i]+'</span><div class="roman">'+a.r+' · '+a.name+' no livro</div><h4>'+a.state+'</h4><p class="state-gloss">'+stateGloss(a)+'</p>';
       if(!desbloqueado && i>0){
         return '<div class="tcard locked">'+cab+
           '<div class="lock-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'+
           '<span class="lock-badge">🔒 No mapa completo</span>'+
-          '<p style="margin-top:10px">Potência, sombra, ideia para testar e a pergunta deste Arcano abrem com o desbloqueio.</p></div>';
+          '<p style="margin-top:10px">Potência, sombra, ideia para testar e a pergunta desta consciência abrem com o desbloqueio.</p></div>';
       }
       return '<div class="tcard">'+cab+'<p>'+a.desc+'</p>'+
         '<div class="tblock"><span>Potência</span><p>'+a.pot+'</p></div>'+
@@ -1632,11 +1632,11 @@ function renderReport(){
     }).join("")+'</div>';
     triad.forEach(function(a,i){
       if(!desbloqueado && i>0){
-        L.push(posNames[i].toUpperCase(), "Arcano "+a.r+" · "+a.name+" — "+a.state+" ("+stateGloss(a)+")",
-          "[No mapa completo: potência, sombra, ideia para testar e a pergunta deste Arcano.]", "");
+        L.push(posNames[i].toUpperCase(), a.state+" ("+a.r+" · "+a.name+" no livro)"+" ("+stateGloss(a)+")",
+          "[No mapa completo: potência, sombra, ideia para testar e a pergunta desta consciência.]", "");
         return;
       }
-      L.push(posNames[i].toUpperCase(), "Arcano "+a.r+" · "+a.name+" — "+a.state+" ("+stateGloss(a)+")", a.desc,
+      L.push(posNames[i].toUpperCase(), a.state+" ("+a.r+" · "+a.name+" no livro)"+" ("+stateGloss(a)+")", a.desc,
         "Potência: "+a.pot, "Sombra possível: "+a.shadow,
         "Ideia para testar no seu contexto: Em "+themeLow+", "+a.hip,
         "Pergunta: "+a.perg, "");
@@ -1646,7 +1646,7 @@ function renderReport(){
       h+='<div class="why-box"><b>Por que o seu nome e a sua data entram aqui?</b><p>'+whyTxt+'</p></div>';
       L.push("Em resumo: "+sinteseTxt, "", "Por que o seu nome e a sua data entram aqui?", whyTxt);
     } else {
-      var dirGeralTxt="Juntando os três Arcanos, a direção geral do seu mapa é "+arcLabel(tri.arcObj)+" · "+tri.arcObj.state+" ("+stateGloss(tri.arcObj)+").";
+      var dirGeralTxt="Juntando as três consciências, a direção geral do seu mapa é "+arcLabel(tri.arcObj)+" ("+stateGloss(tri.arcObj)+").";
       h+='<p><strong>Direção geral:</strong> '+esc(dirGeralTxt)+'</p>';
       h+='<p><strong>A pergunta que o seu mapa deixa:</strong> '+esc(direc.perg)+'</p>';
       L.push("Direção geral: "+dirGeralTxt, "", "A pergunta que o seu mapa deixa: "+direc.perg);
@@ -1678,8 +1678,8 @@ function renderReport(){
     h+='<h4>Sua base e sua direção</h4>';
     L.push("Sua base e sua direção", "");
     var baseArc=num.dat.rootObj;
-    var baseTxt="A sua base é "+arcLabel(baseArc)+" · "+baseArc.state+" ("+stateGloss(baseArc)+"). O número da sua data de nascimento — o Caminho de Vida "+num.dat.root+" — mostra essa mesma base: "+low1(ROOT_INFO[num.dat.root].t)+" — "+ROOT_INFO[num.dat.root].d+" É o chão de onde as suas escolhas partem.";
-    var dirTxt="Juntando os três Arcanos, a direção geral é "+arcLabel(tri.arcObj)+" · "+tri.arcObj.state+" ("+stateGloss(tri.arcObj)+"). É a peça que organiza o conjunto: quando essa postura entra na rotina — um pouco por dia —, o resto ganha chão.";
+    var baseTxt="A sua base é "+arcLabel(baseArc)+" ("+stateGloss(baseArc)+"). O número da sua data de nascimento — o Caminho de Vida "+num.dat.root+" — mostra essa mesma base: "+low1(ROOT_INFO[num.dat.root].t)+" — "+ROOT_INFO[num.dat.root].d+" É o chão de onde as suas escolhas partem.";
+    var dirTxt="Juntando as três consciências, a direção geral é "+arcLabel(tri.arcObj)+" ("+stateGloss(tri.arcObj)+"). É a peça que organiza o conjunto: quando essa postura entra na rotina — um pouco por dia —, o resto ganha chão.";
     h+='<div class="narr-block"><p>'+esc(baseTxt)+'</p><p>'+esc(dirTxt)+'</p></div>';
     L.push(baseTxt, dirTxt, "");
 
@@ -1688,7 +1688,7 @@ function renderReport(){
     L.push("O que estava escondido");
     if(oculto.length){
       oculto.forEach(function(c){
-        var ocTxt=arcLabel(c.arc)+" · "+c.arc.state+" ("+stateGloss(c.arc)+") é o ponto em comum entre "+c.vias.map(function(v){ return v.via; }).join(" e ")+". Não é prova de nada: é a ideia mais forte para testar nos próximos 7 dias.";
+        var ocTxt=arcLabel(c.arc)+" ("+stateGloss(c.arc)+") é o ponto em comum entre "+c.vias.map(function(v){ return v.via; }).join(" e ")+". Não é prova de nada: é a ideia mais forte para testar nos próximos 7 dias.";
         h+='<p>'+esc(ocTxt)+'</p>';
         L.push(ocTxt);
       });
@@ -1740,7 +1740,7 @@ function renderReport(){
       "Não é diagnóstico — de saúde, de direito ou de dinheiro — nem orientação formal de carreira.",
       "Não substitui profissionais habilitados: crises de saúde, dinheiro ou direito pedem quem é da área.",
       "Não decide por você: nenhuma decisão importante deve ser tomada apenas a partir deste mapa.",
-      "Não define quem você é: Arcanos são jeitos de estar e de reagir — estados que passam —, não identidades nem destinos.",
+      "Não define quem você é: consciências são jeitos de estar e de reagir — estados que passam —, não identidades nem destinos.",
       "Se algo aqui contradiz os fatos da sua vida, os fatos vencem: a leitura pode ser ajustada ou descartada."
     ];
     var h='<div class="layer"><span class="layer-tag">Fechamento</span>';
@@ -1756,28 +1756,28 @@ function renderReport(){
     var intro="Depois dos 7 dias de experimento, responda por escrito, com calma — são estas respostas que abrem o próximo ciclo da leitura.";
     var h='<div class="layer"><span class="layer-tag">Fechamento</span><h3>Perguntas para o próximo ciclo</h3><p>'+intro+'</p><ol class="next-q">'+
       nextQ.map(function(q){ return '<li>'+esc(q)+'</li>'; }).join("")+'</ol>'+
-      '<p class="book-quote">“As cartas são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”</p>'+
+      '<p class="book-quote">“As consciências são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”</p>'+
       '<p style="text-align:center;font-size:.88rem;color:var(--muted);font-weight:300;margin:0">— do livro “Tarot e as 22 Consciências Humanas”, de Jotta Satory Santos</p></div>';
     var L=["FECHAMENTO", "Perguntas para o próximo ciclo", intro];
     nextQ.forEach(function(q,i){ L.push((i+1)+". "+q); });
-    L.push("", "“As cartas são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”", "— do livro “Tarot e as 22 Consciências Humanas”, de Jotta Satory Santos");
+    L.push("", "“As consciências são o alfabeto. A consciência é a linguagem. A autonomia é o objetivo.”", "— do livro “Tarot e as 22 Consciências Humanas”, de Jotta Satory Santos");
     sec(h, L.join("\n"));
   })();
   /* ---- RESUMO FINAL (so no mapa completo) ---- */
   if(desbloqueado) (function(){
-    var resumoTxt="O Desafio é "+arcLabel(desafio)+" · "+desafio.state+" ("+stateGloss(desafio)+"). O Desenvolvimento é "+arcLabel(desenv)+" · "+desenv.state+" ("+stateGloss(desenv)+"). O Direcionamento é "+arcLabel(direc)+" · "+direc.state+" ("+stateGloss(direc)+"). E a direção geral, juntando os três, é "+arcLabel(tri.arcObj)+" · "+tri.arcObj.state+" ("+stateGloss(tri.arcObj)+"). A autonomia é conquistada quando a intenção vira ação que dá para ver. A escolha é sua.";
+    var resumoTxt="O Desafio é "+arcLabel(desafio)+" ("+stateGloss(desafio)+"). O Desenvolvimento é "+arcLabel(desenv)+" ("+stateGloss(desenv)+"). O Direcionamento é "+arcLabel(direc)+" ("+stateGloss(direc)+"). E a direção geral, juntando os três, é "+arcLabel(tri.arcObj)+" ("+stateGloss(tri.arcObj)+"). A autonomia é conquistada quando a intenção vira ação que dá para ver. A escolha é sua.";
     var h='<div class="layer"><span class="layer-tag">Para guardar e reler</span>';
-    var L=["RESUMO FINAL", "O que a leitura diz", resumoTxt, "", "Os 3 Arcanos"];
+    var L=["RESUMO FINAL", "O que a leitura diz", resumoTxt, "", "As 3 consciências"];
     h+='<h3>Resumo final</h3><h4>O que a leitura diz</h4><p>'+esc(resumoTxt)+'</p>';
-    h+='<h4>Os 3 Arcanos</h4>';
+    h+='<h4>As 3 consciências</h4>';
     triad.forEach(function(a,i){
-      h+='<p><strong>'+posNames[i]+" — "+arcLabel(a)+" · "+a.state+':</strong> '+stateGloss(a)+'.</p>';
-      L.push(posNames[i]+" — "+arcLabel(a)+" · "+a.state+": "+stateGloss(a)+".");
+      h+='<p><strong>'+posNames[i]+" — "+arcLabel(a)+':</strong> '+stateGloss(a)+'.</p>';
+      L.push(posNames[i]+" — "+arcLabel(a)+": "+stateGloss(a)+".");
     });
     var unicaTxt="Todos os dias, por 7 dias, cerca de 20 minutos no mesmo horário: "+low1(direc.exp)+" Marque Fez / Não fez a cada dia, na tabela do experimento. Sucesso é executar, não o resultado.";
     h+='<h4>A única coisa a fazer</h4><p>'+esc(unicaTxt)+'</p>';
     L.push("", "A única coisa a fazer", unicaTxt);
-    h+='<div class="report-actions"><a class="btn btn-gold" id="waReport" href="https://wa.me/5527999070744" target="_blank" rel="noopener">Aprofundar com o Jotta no WhatsApp ↗</a><button class="btn btn-ghost" id="dlReport">⬇ Baixar meu relatório (.txt)</button><button class="btn btn-ghost" id="shareReport" style="display:none">Compartilhar relatório</button><button class="btn btn-ghost" id="viewTxt">Ver relatório em texto</button></div>';
+    h+='<div class="report-actions"><a class="btn btn-gold" id="waReport" href="https://wa.me/5527999070744" target="_blank" rel="noopener">Quero meu Mapa Completo no WhatsApp ↗</a><button class="btn btn-ghost" id="dlReport">⬇ Baixar meu relatório (.txt)</button><button class="btn btn-ghost" id="shareReport" style="display:none">Compartilhar relatório</button><button class="btn btn-ghost" id="viewTxt">Ver relatório em texto</button></div>';
     var igNote="Quer ir além do mapa? Toque em “Aprofundar com o Jotta no WhatsApp” — a mensagem já vai com o resumo da sua leitura, para a revisão humana do seu caso. Para guardar o relatório, baixe o arquivo (.txt) ou compartilhe pelo menu do celular; se o download não funcionar neste navegador, use “Ver relatório em texto” e copie tudo.";
     h+='<p style="font-size:.88rem;color:var(--muted);font-weight:300">'+igNote+'</p>';
     L.push("", igNote);
@@ -1789,10 +1789,10 @@ function renderReport(){
   /* ---- GRATIS: o que esta travado + desbloqueio ---- */
   if(!desbloqueado) (function(){
     var itens=[
-      ["Desenvolvimento e Direcionamento por inteiro","potência, sombra, ideia para testar e pergunta dos dois Arcanos"],
+      ["Desenvolvimento e Direcionamento por inteiro","potência, sombra, ideia para testar e pergunta das duas consciências"],
       ["A ideia central da sua leitura","o que o mapa diz do seu caso, com as suas respostas"],
       ["Por dentro, por fora e na ação","a numerologia do seu nome e da sua data cruzada com o momento"],
-      ["O que estava escondido","o Arcano que se repete entre o momento e o fundo"],
+      ["O que estava escondido","a consciência que se repete entre o momento e o fundo"],
       ["O ciclo O.R.R.E.I. aplicado a você","observar, reconhecer, refletir, experimentar e integrar no seu tema"],
       ["Seu experimento de 7 dias","a ação diária, a tabela Dia 1 a Dia 7 e as regras do teste"],
       ["Resumo final para guardar","a página de fechamento do mapa, para reler quando precisar"],
@@ -1828,7 +1828,7 @@ function renderReport(){
       "Tema: "+themeName,
       "Respostas:"]
       .concat(qLabels.map(function(l,i){ return l+" "+(answers[i]||"(não respondido)"); }))
-      .concat(["Arcanos escolhidos (nesta ordem): "+triad.map(function(a,i){ return posNames[i]+" — "+arcLabel(a); }).join(" · ")]);
+      .concat(["Consciências escolhidas (nesta ordem): "+triad.map(function(a,i){ return posNames[i]+" — "+arcLabel(a); }).join(" · ")]);
     return lastReportText+"\n\n"+ctx.join("\n");
   }
   $("dlReport").addEventListener("click", function(){
