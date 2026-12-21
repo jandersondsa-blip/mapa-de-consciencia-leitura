@@ -507,6 +507,21 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
 .price-line{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--ink);margin:16px 0 4px}
 .price-line s{color:var(--muted);font-size:1.15rem}
 .price-line strong{color:var(--gold)}
+/* versoes do Mapa (3 niveis) */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media (max-width:760px){.tiers{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line2);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.02)}
+.tier.destaque{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 28px rgba(0,0,0,.28)}
+.tier-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tier h4{margin:0;font-size:1.15rem;color:var(--ink)}
+.tier-price{font-family:"Cormorant Garamond",serif;font-size:1.9rem;line-height:1.1;color:var(--ink);margin:2px 0}
+.tier-price strong{color:var(--gold)}
+.tier-price s{color:var(--muted);font-size:1.1rem}
+.tier-price small{display:block;font-family:inherit;font-size:.85rem;color:var(--muted)}
+.tier ul{list-style:none;padding:0;margin:4px 0 10px;color:var(--ink2);font-weight:300}
+.tier li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.tier li:last-child{border-bottom:none}
+.tier .btn{margin-top:auto;text-align:center}
 </style>
 </head>
 <body>
@@ -729,8 +744,42 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
         <p>Uma única micro ação, ligada ao seu Direcionamento, repetida 1 vez por dia durante 7 dias, com registro diário. O sucesso é medido pela execução — fez ou não fez — não pelo resultado. É o passo “Experimentar” do ciclo O.R.R.E.I. em prática.</p>
       </details>
       <details>
-        <summary>Posso ter o Mapa Completo, com revisão humana?</summary>
-        <p>Sim. Ao final da leitura gratuita, o botão do WhatsApp já leva o seu resumo: <strong>Mapa Completo com revisão humana — R$ 67 (de R$ 97).</strong> Relatório completo + áudio guiado pelo seu mapa + acompanhamento de 7 dias no WhatsApp, um passo por dia, com check-in no Dia 7. Pagamento via Pix, e você recebe o link que abre o mapa inteiro.</p>
+        <summary>Quais são as versões do Mapa, com revisão humana?</summary>
+        <p>Sim — são três versões, todas com revisão humana e pagamento via Pix. Ao final da leitura gratuita, o botão da versão escolhida já leva o seu resumo no WhatsApp, e você recebe o link que abre o mapa inteiro.</p>
+        <div class="tiers">
+          <div class="tier">
+            <h4>Mapa Completo</h4>
+            <p class="tier-price"><strong>R$ 67</strong> <s>R$ 97</s><small>preço de lançamento</small></p>
+            <ul>
+              <li>Leitura completa</li>
+              <li>Relatório em PDF com revisão humana</li>
+              <li>Resumo do método em PDF</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/5527999070744?text=Ol%C3%A1%2C%20fiz%20minha%20leitura%20gratuita%20e%20quero%20a%20vers%C3%A3o%20Mapa%20Completo%20%28R%24%2067%20lan%C3%A7amento%29." target="_blank" rel="noopener">Quero o Completo no WhatsApp ↗</a>
+          </div>
+          <div class="tier">
+            <h4>Mapa com Áudio</h4>
+            <p class="tier-price"><strong>R$ 97</strong> <s>R$ 147</s><small>preço de lançamento</small></p>
+            <ul>
+              <li>Tudo do Mapa Completo</li>
+              <li>Áudio guiado pelo relatório</li>
+              <li>Áudio-resumo do seu mapa</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://wa.me/5527999070744?text=Ol%C3%A1%2C%20fiz%20minha%20leitura%20gratuita%20e%20quero%20a%20vers%C3%A3o%20Mapa%20com%20%C3%81udio%20%28R%24%2097%20lan%C3%A7amento%29." target="_blank" rel="noopener">Quero o com Áudio no WhatsApp ↗</a>
+          </div>
+          <div class="tier destaque">
+            <span class="tier-tag">Mais completo</span>
+            <h4>Mapa Acompanhado</h4>
+            <p class="tier-price"><strong>R$ 147</strong> <s>R$ 247</s><small>preço de lançamento</small></p>
+            <ul>
+              <li>Tudo do Mapa com Áudio</li>
+              <li>Acompanhamento de 7 dias no WhatsApp, um áudio por dia</li>
+              <li>Diário de 22 Dias O.R.R.E.I.</li>
+              <li>Check-in no Dia 7</li>
+            </ul>
+            <a class="btn btn-gold" href="https://wa.me/5527999070744?text=Ol%C3%A1%2C%20fiz%20minha%20leitura%20gratuita%20e%20quero%20a%20vers%C3%A3o%20Mapa%20Acompanhado%20%28R%24%20147%20lan%C3%A7amento%29." target="_blank" rel="noopener">Quero o Acompanhado no WhatsApp ↗</a>
+          </div>
+        </div>
       </details>
     </div>
   </div>
@@ -959,11 +1008,15 @@ function queryCode(){
   catch(e){ return ""; }
 }
 function atualizarLinkWhatsApp(){
-  var waBtn=$("waReport"); if(!waBtn || !lastShortSummary) return;
-  var waMsg=reportDesbloqueado
-    ? "Olá, fiz minha leitura"+(paidCode?" (código "+paidCode+")":"")+". Segue meu Mapa de Consciência:\n"+lastShortSummary
-    : "Olá, fiz minha leitura gratuita e quero desbloquear meu mapa completo (R$ 67). Segue meu resumo:\n"+lastShortSummary;
-  waBtn.href="https://wa.me/"+WHATSAPP_NUM+"?text="+encodeURIComponent(waMsg);
+  if(!lastShortSummary) return;
+  var btns=document.querySelectorAll(".wa-tier, #waReport");
+  btns.forEach(function(waBtn){
+    var versao=waBtn.getAttribute("data-versao");
+    var waMsg=reportDesbloqueado
+      ? "Olá, fiz minha leitura"+(paidCode?" (código "+paidCode+")":"")+". Segue meu Mapa de Consciência:\n"+lastShortSummary
+      : "Olá, fiz minha leitura gratuita e quero a versão "+(versao||"Mapa Completo (R$ 67 lançamento)")+". Segue meu resumo:\n"+lastShortSummary;
+    waBtn.href="https://wa.me/"+WHATSAPP_NUM+"?text="+encodeURIComponent(waMsg);
+  });
 }
 function validarCodigoNaAbertura(){
   var codigo=queryCode();
@@ -1796,8 +1849,9 @@ function renderReport(){
       ["O ciclo O.R.R.E.I. aplicado a você","observar, reconhecer, refletir, experimentar e integrar no seu tema"],
       ["Seu experimento de 7 dias","a ação diária, a tabela Dia 1 a Dia 7 e as regras do teste"],
       ["Resumo final para guardar","a página de fechamento do mapa, para reler quando precisar"],
-      ["Revisão humana do Jotta","leitura pessoal do seu caso e PDF no WhatsApp"],
-      ["Áudio guiado + acompanhamento de 7 dias","áudio guiado pelo seu mapa e acompanhamento de 7 dias no WhatsApp, um passo por dia, com check-in no Dia 7"]
+      ["Revisão humana do Jotta","leitura pessoal do seu caso, relatório em PDF e resumo do método em PDF"],
+      ["Áudios do seu mapa (versões com Áudio e Acompanhado)","áudio guiado pelo relatório e áudio-resumo, para ouvir sem ler tudo"],
+      ["Acompanhamento de 7 dias + Diário (versão Acompanhado)","um áudio por dia no WhatsApp, Diário de 22 Dias O.R.R.E.I. e check-in no Dia 7"]
     ];
     var h='<div class="layer"><span class="layer-tag">Mapa completo</span>';
     h+='<h3>O resto do seu mapa está aqui — travado</h3>';
@@ -1805,16 +1859,32 @@ function renderReport(){
     h+='<ul class="locked-list">'+itens.map(function(it){
       return '<li><span aria-hidden="true">🔒</span><span><b>'+it[0]+'</b> — '+it[1]+'.</span></li>';
     }).join("")+'</ul>';
-    h+='<p class="price-line">Mapa Completo com revisão humana — <strong>R$ 67</strong> <span style="font-size:1rem;color:var(--muted)">(de <s>R$ 97</s>)</span></p>';
-    h+='<p>Relatório completo + áudio guiado pelo seu mapa + acompanhamento de 7 dias no WhatsApp, um passo por dia, com check-in no Dia 7.</p>';
-    h+='<p>Pagamento via Pix no WhatsApp. Assim que confirmar, você recebe o link com o seu código e o mapa inteiro abre nesta página.</p>';
-    h+='<div class="report-actions"><a class="btn btn-gold" id="waReport" href="https://wa.me/5527999070744" target="_blank" rel="noopener">Desbloquear meu mapa completo no WhatsApp — R$ 67 ↗</a><button class="btn btn-ghost" id="dlReport">⬇ Baixar meu mapa gratuito (.txt)</button></div>';
+    h+='<p>Escolha a versão do seu mapa — todas com revisão humana e pagamento via Pix no WhatsApp. Assim que confirmar, você recebe o link com o seu código e o mapa inteiro abre nesta página.</p>';
+    h+='<div class="tiers">'
+      +'<div class="tier"><h4>Mapa Completo</h4>'
+      +'<p class="tier-price"><strong>R$ 67</strong> <s>R$ 97</s><small>preço de lançamento</small></p>'
+      +'<ul><li>Leitura completa</li><li>Relatório em PDF com revisão humana</li><li>Resumo do método em PDF</li></ul>'
+      +'<a class="btn btn-ghost wa-tier" data-versao="Mapa Completo (R$ 67 lançamento)" href="https://wa.me/5527999070744" target="_blank" rel="noopener">Quero o Completo — R$ 67 ↗</a></div>'
+      +'<div class="tier"><h4>Mapa com Áudio</h4>'
+      +'<p class="tier-price"><strong>R$ 97</strong> <s>R$ 147</s><small>preço de lançamento</small></p>'
+      +'<ul><li>Tudo do Mapa Completo</li><li>Áudio guiado pelo relatório</li><li>Áudio-resumo do seu mapa</li></ul>'
+      +'<a class="btn btn-ghost wa-tier" data-versao="Mapa com Áudio (R$ 97 lançamento)" href="https://wa.me/5527999070744" target="_blank" rel="noopener">Quero o com Áudio — R$ 97 ↗</a></div>'
+      +'<div class="tier destaque"><span class="tier-tag">Mais completo</span><h4>Mapa Acompanhado</h4>'
+      +'<p class="tier-price"><strong>R$ 147</strong> <s>R$ 247</s><small>preço de lançamento</small></p>'
+      +'<ul><li>Tudo do Mapa com Áudio</li><li>Acompanhamento de 7 dias no WhatsApp, um áudio por dia</li><li>Diário de 22 Dias O.R.R.E.I.</li><li>Check-in no Dia 7</li></ul>'
+      +'<a class="btn btn-gold wa-tier" data-versao="Mapa Acompanhado (R$ 147 lançamento)" href="https://wa.me/5527999070744" target="_blank" rel="noopener">Quero o Acompanhado — R$ 147 ↗</a></div>'
+      +'</div>';
+    h+='<div class="report-actions"><button class="btn btn-ghost" id="dlReport">⬇ Baixar meu mapa gratuito (.txt)</button></div>';
     h+='<p style="font-size:.88rem;color:var(--muted);font-weight:300">A mensagem já vai com o resumo da sua leitura. Sem previsão e sem promessa de resultado: é observação com método, e a escolha continua sua.</p>';
     h+='</div>';
     var L=["MAPA COMPLETO — O QUE ESTA TRAVADO",
       "Voce viu o Desafio por inteiro e a direcao geral. O mapa completo abre:"];
     itens.forEach(function(it){ L.push("- "+it[0]+" — "+it[1]+"."); });
-    L.push("", "Mapa Completo com revisao humana — R$ 67 (de R$ 97). Relatorio completo + audio guiado pelo seu mapa + acompanhamento de 7 dias no WhatsApp, um passo por dia, com check-in no Dia 7. Pagamento via Pix no WhatsApp: apos confirmar, voce recebe o link com o seu codigo e o mapa inteiro abre na pagina.");
+    L.push("", "VERSOES DO MAPA (todas com revisao humana, pagamento via Pix no WhatsApp):",
+      "1) Mapa Completo — R$ 67 lancamento (de R$ 97): leitura completa + relatorio em PDF com revisao humana + resumo do metodo em PDF.",
+      "2) Mapa com Audio — R$ 97 lancamento (de R$ 147): tudo do Completo + audio guiado pelo relatorio + audio-resumo.",
+      "3) Mapa Acompanhado — R$ 147 lancamento (de R$ 247): tudo do com Audio + acompanhamento de 7 dias no WhatsApp, um audio por dia + Diario de 22 Dias O.R.R.E.I. + check-in no Dia 7.",
+      "Apos confirmar, voce recebe o link com o seu codigo e o mapa inteiro abre na pagina.");
     sec(h, L.join("\n"));
   })();
 
