@@ -522,6 +522,56 @@ body::before{transform:translateY(var(--par,0px)) scale(1.07)}
 .tier li{padding:5px 0;border-bottom:1px dashed var(--line)}
 .tier li:last-child{border-bottom:none}
 .tier .btn{margin-top:auto;text-align:center}
+/* ===== Otimização mobile (2026-12-21) — colar ANTES de </style>, depois das regras .tiers =====
+   Corrige: títulos das 22 consciências cortados na lateral em smartphones.
+   Causa: .arc-grid em 2 colunas minmax(160px,1fr) + h3 de 1.45rem sem quebra +
+   itens de grade com min-width:auto (o conteúdo mínimo força a coluna além da tela).
+   Só apresentação mobile: identidade, textos, lógica, backend e ofertas intactos. */
+
+/* nunca rolagem horizontal, em nenhuma largura */
+html,body{overflow-x:clip}
+.arc-card,.theme-card,.oband,.tier,.vs-card,.tcard,.pick-slot{min-width:0}
+.arc-card h3,.arc-card .state,.sec-head h2,.hero h1{overflow-wrap:break-word}
+
+@media (max-width:640px){
+  /* 22 consciências: 2 colunas que sempre cabem, títulos proporcionais */
+  .arc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .arc-card{padding:14px 12px;border-radius:14px}
+  .arc-card .roman{font-size:.68rem;letter-spacing:.08em}
+  .arc-card h3{font-size:clamp(0.98rem,4.4vw,1.2rem);line-height:1.15;hyphens:auto}
+  .arc-card .state{font-size:.92rem}
+  .arc-card p{font-size:.82rem;line-height:1.45}
+
+  /* temas da leitura: mesmo defeito (minmax(172px) estourava em 360px) */
+  .themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .theme-card{padding:14px 12px;min-height:5.5rem}
+
+  /* método / O.R.R.E.I. */
+  .orrei-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .oband{padding:14px 12px}
+
+  /* oferta: botão nunca estoura o cartão */
+  .tier .btn{white-space:normal;text-align:center;line-height:1.3}
+  .faq summary{font-size:1.12rem;line-height:1.3}
+  .faq details{padding:4px 14px}
+}
+
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:clamp(2.25rem,11vw,2.6rem)}
+  .hero p.lead{font-size:1rem}
+  .sec-head h2{font-size:clamp(1.75rem,8vw,2rem)}
+  .hero-stats{gap:14px}
+  .hstat{margin-right:0;padding-right:0}
+}
+
+@media (max-width:380px){
+  .arc-card{padding:12px 10px}
+  .arc-card h3{font-size:.95rem}
+  .arc-card p{font-size:.8rem}
+  .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -1412,7 +1462,7 @@ $("closeTxt").addEventListener("click", function(){ $("txtPanel").style.display=
   var grid=$("arcGrid");
   ARCANA.forEach(function(a){
     var d=document.createElement("article"); d.className="arc-card";
-    d.innerHTML='<span class="roman">'+a.r+' · '+(a.n===0?"0 / 22":a.n)+' no livro</span><h3>'+a.state+'</h3><span class="state">'+a.name+'</span><p>'+a.desc+'</p>';
+    d.innerHTML='<span class="roman">'+a.r+' · '+(a.n===0?"0 / 22":a.n)+' no livro</span><h3>'+a.state.replace('/','/<wbr>')+'</h3><span class="state">'+a.name+'</span><p>'+a.desc+'</p>';
     grid.appendChild(d);
   });
 })();
